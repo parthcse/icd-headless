@@ -82,6 +82,19 @@ const nextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
       },
       {
+        // LLM-facing site index, served from /public. Same root-level gap as
+        // /sitemap.xsl below: without this it ships max-age=0 and Cloudflare
+        // caches nothing. Matches the TTLs proxy.js sets on /llms.txt, the
+        // other file of this kind.
+        source: "/index.md",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
         // Stylesheet for the XML sitemaps. Root-level files in /public are not
         // covered by the directory rules above, so this one shipped with
         // `max-age=0` — the same "Cloudflare caches nothing" problem those rules
