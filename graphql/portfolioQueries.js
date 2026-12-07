@@ -20,6 +20,7 @@ export const PORTFOLIO_BY_IDS_QUERY = gql`
             metricsValue
             metricsLabel
           }
+          portfolioWhatWeDid
           portfolioShortDescription
           portfolioAuthorName
           portfolioAuthorDesignation

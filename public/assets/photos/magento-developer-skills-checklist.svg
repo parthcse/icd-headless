@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 42 640 458" fill="none" role="img" aria-label="Scorecard of Magento developer skills to check before hiring, with verified certification badge">
+  <defs>
+    <linearGradient id="sk-orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9A56A"/>
+      <stop offset="1" stop-color="#F17E3F"/>
+    </linearGradient>
+    <linearGradient id="sk-orange2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F17E3F"/>
+      <stop offset="1" stop-color="#E0561F"/>
+    </linearGradient>
+    <linearGradient id="sk-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F9A56A"/>
+      <stop offset="1" stop-color="#F17E3F"/>
+    </linearGradient>
+    <filter id="sk-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Candidate skills scorecard -->
+  <g filter="url(#sk-shadow)">
+    <rect x="90" y="70" width="400" height="340" rx="24" fill="#191919" stroke="#2b2b2b" stroke-width="1.5"/>
+
+    <!-- candidate row -->
+    <circle cx="126" cy="108" r="18" fill="#2e2e2e"/>
+    <circle cx="126" cy="102" r="6.5" fill="#3d3d3d"/>
+    <path d="M114 120 a12 12 0 0 1 24 0 z" fill="#3d3d3d"/>
+    <rect x="156" y="96" width="120" height="10" rx="5" fill="#3a3a3a"/>
+    <rect x="156" y="114" width="78" height="8" rx="4" fill="#2a2a2a"/>
+    <!-- verified pill -->
+    <rect x="378" y="96" width="84" height="24" rx="12" fill="url(#sk-orange2)"/>
+    <path d="M391 108 l4 4 l7 -8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="408" y="104" width="42" height="8" rx="4" fill="#ffffff" opacity="0.85"/>
+    <line x1="110" y1="146" x2="470" y2="146" stroke="#242424" stroke-width="1.5"/>
+
+    <!-- skill row 1 -->
+    <circle cx="128" cy="178" r="11" fill="url(#sk-orange)"/>
+    <path d="M123 178 l3.5 3.5 l7 -7.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="152" y="167" width="186" height="9" rx="4.5" fill="#333333"/>
+    <rect x="152" y="181" width="120" height="7" rx="3.5" fill="#262626"/>
+    <rect x="404" y="174" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+    <rect x="424" y="174" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+    <rect x="444" y="174" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+
+    <!-- skill row 2 -->
+    <circle cx="128" cy="222" r="11" fill="url(#sk-orange)"/>
+    <path d="M123 222 l3.5 3.5 l7 -7.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="152" y="211" width="160" height="9" rx="4.5" fill="#333333"/>
+    <rect x="152" y="225" width="104" height="7" rx="3.5" fill="#262626"/>
+    <rect x="404" y="218" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+    <rect x="424" y="218" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+    <rect x="444" y="218" width="14" height="8" rx="4" fill="#2f2f2f"/>
+
+    <!-- skill row 3 -->
+    <circle cx="128" cy="266" r="11" fill="url(#sk-orange)"/>
+    <path d="M123 266 l3.5 3.5 l7 -7.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="152" y="255" width="200" height="9" rx="4.5" fill="#333333"/>
+    <rect x="152" y="269" width="92" height="7" rx="3.5" fill="#262626"/>
+    <rect x="404" y="262" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+    <rect x="424" y="262" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+    <rect x="444" y="262" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+
+    <!-- skill row 4 -->
+    <circle cx="128" cy="310" r="11" fill="url(#sk-orange)"/>
+    <path d="M123 310 l3.5 3.5 l7 -7.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="152" y="299" width="150" height="9" rx="4.5" fill="#333333"/>
+    <rect x="152" y="313" width="116" height="7" rx="3.5" fill="#262626"/>
+    <rect x="404" y="306" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+    <rect x="424" y="306" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+    <rect x="444" y="306" width="14" height="8" rx="4" fill="#2f2f2f"/>
+
+    <!-- skill row 5 -->
+    <circle cx="128" cy="354" r="11" fill="url(#sk-orange)"/>
+    <path d="M123 354 l3.5 3.5 l7 -7.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="152" y="343" width="176" height="9" rx="4.5" fill="#333333"/>
+    <rect x="152" y="357" width="98" height="7" rx="3.5" fill="#262626"/>
+    <rect x="404" y="350" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+    <rect x="424" y="350" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+    <rect x="444" y="350" width="14" height="8" rx="4" fill="url(#sk-line)"/>
+  </g>
+
+  <!-- Certification badge: Magento hexagon, verified -->
+  <g filter="url(#sk-shadow)">
+    <circle cx="548" cy="150" r="52" fill="#191919" stroke="#2b2b2b" stroke-width="1.5"/>
+    <polygon points="548,114 575,129 575,161 548,176 521,161 521,129" fill="none" stroke="url(#sk-orange)" stroke-width="3"/>
+    <!-- Magento M -->
+    <path d="M536 164 V132 L548 150 L560 132 V164" fill="none" stroke="#F9A56A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="548" y1="156" x2="548" y2="170" stroke="#F17E3F" stroke-width="4" stroke-linecap="round"/>
+    <!-- verified tick, clipped to the badge -->
+    <circle cx="580" cy="180" r="15" fill="url(#sk-orange2)" stroke="#191919" stroke-width="3"/>
+    <path d="M573 180 l5 5 l9 -10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Code review chip: vetting the work, not just the CV -->
+  <g filter="url(#sk-shadow)">
+    <rect x="40" y="392" width="200" height="92" rx="16" fill="#191919" stroke="#2b2b2b" stroke-width="1.5"/>
+    <rect x="64" y="416" width="60" height="8" rx="4" fill="#333333"/>
+    <rect x="64" y="434" width="86" height="8" rx="4" fill="#2a2a2a"/>
+    <rect x="64" y="452" width="48" height="8" rx="4" fill="#333333"/>
+    <circle cx="186" cy="432" r="22" fill="none" stroke="url(#sk-line)" stroke-width="5"/>
+    <path d="M178 432 l6 6 l12 -14" fill="none" stroke="#F9A56A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="202" y1="448" x2="216" y2="462" stroke="#F17E3F" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Interview chip: ask these questions -->
+  <g filter="url(#sk-shadow)">
+    <rect x="420" y="400" width="190" height="76" rx="16" fill="#191919" stroke="#2b2b2b" stroke-width="1.5"/>
+    <path d="M450 416 h36 a10 10 0 0 1 10 10 v20 a10 10 0 0 1 -10 10 h-20 l-14 12 v-12 h-2 a10 10 0 0 1 -10 -10 v-20 a10 10 0 0 1 10 -10 z" fill="url(#sk-orange2)"/>
+    <path d="M461 430 a7 7 0 1 1 7 7 v4" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="468" cy="447" r="2.4" fill="#ffffff"/>
+    <rect x="512" y="424" width="76" height="9" rx="4.5" fill="#333333"/>
+    <rect x="512" y="442" width="52" height="9" rx="4.5" fill="#282828"/>
+  </g>
+</svg>

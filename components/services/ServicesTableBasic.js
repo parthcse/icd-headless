@@ -75,7 +75,11 @@ export default function ServicesTableBasic({ data }) {
             </tbody>
           </table>
         </div>
-        {data.note && <p className="mx-auto mt-6 max-w-5xl text-center leading-relaxed text-white/70">{data.note}</p>}
+        {data.note && (
+          <p className="mx-auto mt-6 max-w-5xl text-center leading-relaxed text-white/70">
+            {Array.isArray(data.note) ? renderParts(data.note) : data.note}
+          </p>
+        )}
         {data.ctaLabel && (
           <div className="btn-wrap pt-space-mini text-center animate fadeUp">
             <ServiceCtaButton href={data.ctaHref} label={data.ctaLabel} btnArrow={data.btnArrow} />

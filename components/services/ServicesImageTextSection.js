@@ -73,11 +73,14 @@ export default function ServicesImageTextSection({ data }) {
                       {block.items.map((item, j) => <li key={j}>{Array.isArray(item) ? renderParts(item) : item}</li>)}
                     </ul>
                   ) : block.type === "checklist" ? (
-                    <ul key={i} className="space-y-3 font-semibold">
+                    // renderParts so a checklist item can carry a bold lead-in or a
+                    // link. The blanket font-semibold applies only to bare strings:
+                    // a parts array brings its own <strong> to contrast with.
+                    <ul key={i} className={`space-y-3${block.items.some(Array.isArray) ? "" : " font-semibold"}`}>
                       {block.items.map((item, j) => (
                         <li key={j} className="flex items-start gap-3">
                           <CheckPrimaryIcon className="w-[1.2em] mt-1 shrink-0" />
-                          {item}
+                          <span>{Array.isArray(item) ? renderParts(item) : item}</span>
                         </li>
                       ))}
                     </ul>
@@ -89,11 +92,11 @@ export default function ServicesImageTextSection({ data }) {
                 <>
                   {data.paragraphs.map((p, i) => renderParagraph(p, i))}
                   {data.checklistItems?.length > 0 && (
-                    <ul className="space-y-3 font-semibold">
+                    <ul className={`space-y-3${data.checklistItems.some(Array.isArray) ? "" : " font-semibold"}`}>
                       {data.checklistItems.map((item, i) => (
                         <li key={i} className="flex items-start gap-3">
                           <CheckPrimaryIcon className="w-[1.2em] mt-1 shrink-0" />
-                          {item}
+                          <span>{Array.isArray(item) ? renderParts(item) : item}</span>
                         </li>
                       ))}
                     </ul>

@@ -25,8 +25,8 @@ export default function ServicesInfoBoxSection({ data }) {
     <section className="services-infobox full-section">
       <div className="container">
         <div className="heading-wrap animate fadeUp">
-          <h3 className="font-48">{data.eyebrow}</h3>
-          <h2 className="main-title pb-2">{data.title}</h2>
+          {data.eyebrow && <h3 className="font-48">{data.eyebrow}</h3>}
+          {data.title && <h2 className="main-title pb-2">{data.title}</h2>}
           {Array.isArray(data.subtitle)
             ? data.subtitle.map((p, i) => <p key={i} className="mx-auto max-w-5xl">{Array.isArray(p) ? renderParts(p) : p}</p>)
             : data.subtitle && <p className="mx-auto max-w-5xl">{data.subtitle}</p>}

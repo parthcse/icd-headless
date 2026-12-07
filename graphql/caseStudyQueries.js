@@ -175,6 +175,7 @@ export const CASE_STUDY_BY_IDS_QUERY = gql`
             metricsValue
             metricsLabel
           }
+          caseStudyWhatWeDid
           caseStudyShortDescription
           caseStudyAuthorName
           caseStudyAuthorDesignation

@@ -35,6 +35,8 @@ function mapNodeToCaseStudyItem(node) {
       value: m.metricsValue,
       label: m.metricsLabel,
     })),
+    // ACF WYSIWYG, so it arrives as HTML; empty until the SEO team fills it in.
+    whatWeDid: extractParagraphs(fields.caseStudyWhatWeDid || ""),
     testimonialParagraphs: extractParagraphs(fields.caseStudyShortDescription || ""),
     authorName: fields.caseStudyAuthorName,
     authorTitle: fields.caseStudyAuthorDesignation,
@@ -119,6 +121,25 @@ export default async function ServicesCaseStudySection({ data }) {
                       <p className="font-48 font-bold text-primary"><small>{m.value}</small></p>
                       <p className="font-semibold">{m.label}</p>
                     </div>
+                  ))}
+                </div>
+              )}
+              {item.whatWeDid.length > 0 && (
+                // Dashed rule only when a description follows, so the line never
+                // dangles under the last block in the card.
+                <div
+                  className={`text-box space-y-2 mb-4${
+                    item.testimonialParagraphs.length > 0 || item.authorName
+                      ? " border-b border-dashed border-white/25 pb-4"
+                      : ""
+                  }`}
+                >
+                  <p>
+                    <strong className="font-semibold">{data.whatWeDidLabel || "What we did:"}</strong>{" "}
+                    <span dangerouslySetInnerHTML={{ __html: item.whatWeDid[0] }} />
+                  </p>
+                  {item.whatWeDid.slice(1).map((p, k) => (
+                    <p key={k} dangerouslySetInnerHTML={{ __html: p }} />
                   ))}
                 </div>
               )}

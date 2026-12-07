@@ -74,7 +74,11 @@ export default function ServicesCheckListSection({ data }) {
                       <p className="font-normal">{item.body}</p>
                     </div>
                   ) : (
-                    <p className={small ? "font-medium" : "font-normal"}>
+                    // A parts array carries its own <strong> lead-in, so the rest
+                    // of the line stays font-normal for contrast. The small preset
+                    // uses font-medium only for bare one-line labels, which have no
+                    // bold lead to contrast against.
+                    <p className={small && !Array.isArray(item) ? "font-medium" : "font-normal"}>
                       {Array.isArray(item) ? renderParts(item) : item}
                     </p>
                   )}

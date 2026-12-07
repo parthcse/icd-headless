@@ -20,8 +20,8 @@ export default function ServicesLeftIconBoxSection({ data }) {
     <section className="services-left-icon-box full-section">
       <div className="container">
         <div className="heading-wrap animate fadeUp">
-          <h3 className="font-48">{data.eyebrow}</h3>
-          <h2 className="main-title pb-2">{data.title}</h2>
+          {data.eyebrow && <h3 className="font-48">{data.eyebrow}</h3>}
+          {data.title && <h2 className="main-title pb-2">{data.title}</h2>}
           {data.subtitle &&
             (Array.isArray(data.subtitle)
               ? data.subtitle.map((p, i) => (
