@@ -114,14 +114,21 @@ export async function proxy(request) {
   // Proxy Yoast's llms.txt (an LLM-facing site overview) from the CMS. Yoast
   // already emits www URLs inside it, so the rewrite is defensive (no-op today).
   if (pathname === "/llms.txt") {
-    let res;
+    // Time-limited like every other CMS call (see lib/apollo-client.js), and the
+    // body is read inside the try, so a stalled CMS can't hang this request.
+    let body;
     try {
-      res = await fetch(`${CMS_ORIGIN}/llms.txt`, { headers: UPSTREAM_HEADERS, redirect: "follow" });
+      const res = await fetch(`${CMS_ORIGIN}/llms.txt`, {
+        headers: UPSTREAM_HEADERS,
+        redirect: "follow",
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!res.ok) return NextResponse.next();
+      body = await res.text();
     } catch {
       return NextResponse.next();
     }
-    if (!res.ok) return NextResponse.next();
-    const txt = (await res.text())
+    const txt = body
       .replace(/https:\/\/cms\.icecubedigital\.com(?!\/wp-content)/g, PUBLIC_ORIGIN)
       // The CMS still lists /joomla-development-services/, which now 410s.
       .split("\n")

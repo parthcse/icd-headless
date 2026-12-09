@@ -54,6 +54,8 @@ export async function POST(request) {
         // "pending" = double opt-in (Mailchimp emails a confirmation link).
         // Switch to "subscribed" for single opt-in.
         body: JSON.stringify({ email_address: email, status: "pending" }),
+        // Don't let a slow Mailchimp hold the request open indefinitely.
+        signal: AbortSignal.timeout(10_000),
       }
     );
 
