@@ -1,4 +1,4 @@
-import { SITEMAPS, SITEMAP_HEADERS, buildSitemapIndex, originFor } from "@/lib/sitemap-sources";
+import { SITEMAPS, SITEMAP_HEADERS, buildSitemapIndex, loadSitemapEntries, originFor } from "@/lib/sitemap-sources";
 
 /**
  * The sitemap index — the one URL robots.txt and Search Console point at
@@ -17,12 +17,12 @@ export async function GET(request) {
   try {
     // Sequential on purpose. Loading all seven in parallel fires ~14 GraphQL
     // requests at the CMS in one burst, and Cloudflare answered 520 to one of
-    // them in testing, taking the whole index to 503. This route is cached for
-    // an hour, so a few extra seconds costs nothing and the CMS stays happy.
+    // them in testing, taking the whole index to 503. The entries come from the
+    // in-process sitemap cache (shared with the sub-sitemaps), so this full load
+    // only runs on a cold cache; after that the index answers at once.
     const loaded = [];
     for (const { name, load } of SITEMAPS) {
-      const entries = await load();
-      if (!entries.length) throw new Error(`${name} resolved no URLs`);
+      const entries = await loadSitemapEntries(load);
       // Entries are sorted newest-first, but author/category URLs carry no date.
       const lastmod = entries.map((e) => e.lastmod).filter(Boolean).sort().pop() ?? null;
       loaded.push({ name, lastmod });
