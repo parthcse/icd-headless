@@ -111,6 +111,31 @@ const nextConfig = {
           },
         ],
       },
+      {
+        // How long Cloudflare may keep pages (HTML, sitemaps, llms.txt) at its
+        // edge. Cloudflare reads this header in place of Cache-Control and
+        // strips it before the response reaches the browser, so browsers still
+        // follow Next's own Cache-Control and always revalidate.
+        //
+        // It exists because Next's Cache-Control is unusable for a CDN here:
+        // fully static pages get `s-maxage=31536000` (a year — edits would
+        // never show) and blog posts get `no-store`. 10 minutes matches the
+        // ISR `revalidate = 600` the pages use; stale-while-revalidate keeps
+        // answering instantly while the edge refetches, and stale-if-error
+        // keeps the site up from cache if the app stops responding.
+        //
+        // It only takes effect once a Cloudflare Cache Rule marks these URLs
+        // "Eligible for cache" with Edge TTL "use cache-control header" —
+        // without that rule Cloudflare never caches HTML. /api and the
+        // directories above are excluded; /_next/static is already immutable.
+        source: "/:path((?!api/|_next/|fonts/|assets/|js/|css/).*)",
+        headers: [
+          {
+            key: "Cloudflare-CDN-Cache-Control",
+            value: "max-age=600, stale-while-revalidate=3600, stale-if-error=86400",
+          },
+        ],
+      },
     ];
   },
 };
