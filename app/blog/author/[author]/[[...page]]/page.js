@@ -28,8 +28,17 @@ export async function generateMetadata({ params }) {
   const { author, page } = await params;
   const info = getAuthorInfo(author);
   const pageNo = Array.isArray(page) && page[1] ? page[1] : null;
+  const meta = pageNo
+    ? {
+        title: `Articles by ${info.name} - Page ${pageNo} | Icecube Digital Blog`,
+        description: `Page ${pageNo} of articles by ${info.name} on the Icecube Digital blog: guides on eCommerce development, Shopify, Magento, WordPress, SEO and AI search.`,
+      }
+    : {
+        title: `${info.name}, Author at Icecube Digital | eCommerce & SEO Articles`,
+        description: `Articles by ${info.name} on the Icecube Digital blog: practical guides on eCommerce development, Shopify, Magento, WordPress, SEO and AI search marketing.`,
+      };
   return {
-    title: `Posts by ${info.name} | Icecube Digital Blog`,
+    ...meta,
     alternates: {
       canonical: canonicalUrl(pageNo ? `/blog/author/${author}/page/${pageNo}/` : `/blog/author/${author}/`),
     },

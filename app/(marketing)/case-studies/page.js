@@ -13,9 +13,9 @@ import { getYoastMetadataByUri } from "@/lib/seo";
 export async function generateMetadata() {
   const yoast = await getYoastMetadataByUri("/case-studies/");
   return yoast || {
-  title: "Case Studies | Icecube Digital",
+  title: "Case Studies: eCommerce, SEO & PPC Results | Icecube Digital",
   description:
-    "Real results, real businesses — explore our case studies across eCommerce, healthcare, HVAC, automotive, food, furniture and more, and see how we turned challenges into growth.",
+    "Real results for real businesses: explore Icecube Digital case studies in eCommerce development, SEO and PPC across healthcare, HVAC, automotive, food and furniture.",
 };
 }
 

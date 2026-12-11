@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import GetQuoteSection from "@/components/home/GetQuoteSection";
 import { getTeamMember, getTeamMembers } from "@/lib/team";
 import { canonicalUrl } from "@/lib/seo";
+import { TEAM_META } from "@/lib/team-meta";
 import { stripHtml, truncateWords } from "@/lib/wp-text";
 
 export const revalidate = 600;
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const m = await getTeamMember(slug);
   if (!m) return { title: "Team | Icecube Digital" };
+  if (TEAM_META[slug]) return { ...TEAM_META[slug], alternates: { canonical: canonicalUrl(`/team/${slug}/`) } };
   const title = m.role ? `${m.name} — ${m.role} | Icecube Digital` : `${m.name} | Icecube Digital`;
   return {
     title,
