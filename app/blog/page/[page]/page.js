@@ -11,9 +11,8 @@ export const revalidate = 600;
 export async function generateMetadata({ params }) {
   const { page } = await params;
   return {
-    title: `Blog — Page ${page} | Icecube Digital`,
-    description:
-      "Practical guides, industry trends and expert tips on eCommerce, design, development and digital marketing from the Icecube Digital team.",
+    title: `Icecube Digital Blog Page ${page}: eCommerce and SEO Articles`,
+    description: `Icecube Digital blog page ${page} continues the full archive, newest first. Our posts cover eCommerce, web design, SEO and digital marketing. Pick your next read.`,
     alternates: { canonical: canonicalUrl(`/blog/page/${page}/`) },
   };
 }
