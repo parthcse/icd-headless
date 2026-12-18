@@ -1,30 +1,28 @@
 import Script from "next/script";
 
-const ADS_ID = "AW-998603638";
+const SEND_TO = "AW-998603638/zirECP2zg88dEPb2ldwD";
 
 /**
- * Google Ads tag snippet requested by the SEO team for /thank-you/ ONLY —
- * render it nowhere else. Same as their snippet:
+ * Google Ads lead conversion for /thank-you/ ONLY — render it nowhere else.
+ * The Ads tag (AW-998603638) is already loaded site-wide, so this adds just the
+ * event snippet from the SEO team:
  *
- *   <script async src="https://www.googletagmanager.com/gtm.js?id=AW-998603638"></script>
+ *   <!-- Event snippet for Submit lead form(icecubedigital.com) conversion page -->
  *   <script>
- *     window.dataLayer = window.dataLayer || [];
- *     function gtag(){dataLayer.push(arguments);}
- *     gtag('js', new Date());
+ *     gtag('event', 'conversion', {'send_to': 'AW-998603638/zirECP2zg88dEPb2ldwD'});
  *   </script>
  *
- * It does NOT send a conversion event, so it does not record a lead by itself.
- * (Tag Manager GTM-K9WNLJ5 already loads this Ads tag site-wide.)
+ * The only addition is a guard that defines gtag() if the site-wide tag has not
+ * already done so, so the event can never throw "gtag is not defined".
  */
 export default function GoogleAdsConversion() {
   return (
-    <>
-      <Script src={`https://www.googletagmanager.com/gtm.js?id=${ADS_ID}`} strategy="afterInteractive" />
-      <Script id="google-ads-gtag-init" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`}
-      </Script>
-    </>
+    <Script id="google-ads-conversion-event" strategy="afterInteractive">
+      {`if (typeof gtag === 'undefined') {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){dataLayer.push(arguments);};
+}
+gtag('event', 'conversion', {'send_to': '${SEND_TO}'});`}
+    </Script>
   );
 }
