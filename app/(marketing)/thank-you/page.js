@@ -2,7 +2,6 @@ import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageSchema from "@/components/common/PageSchema";
-import GoogleAdsConversion from "@/components/common/GoogleAdsConversion";
 import { getYoastMetadataByUri } from "@/lib/seo";
 
 export async function generateMetadata() {
@@ -54,7 +53,6 @@ export default function ThankYouPage() {
           </div>
         </section>
       </main>
-      <GoogleAdsConversion />
       <PageSchema uri="/thank-you/" />
       <Footer />
     </>
