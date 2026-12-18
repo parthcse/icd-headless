@@ -49,3 +49,7 @@ lib/sitemap-manifest.json
 # Claude Code local settings (approved permissions). Machine-specific, so it
 # stays out of the repo — each developer builds up their own allowlist.
 .claude/settings.local.json
+
+# Written by Next.js itself on every `next dev` / `next build` (AI-agent hints).
+# Regenerated automatically, so keep it out of git instead of deleting it.
+AGENTS.md
