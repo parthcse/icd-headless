@@ -1,27 +1,30 @@
-"use client";
+import Script from "next/script";
 
-import { useEffect } from "react";
-
-const CONVERSION = "AW-998603638/zirECP2zg88dEPb2ldwD";
+const ADS_ID = "AW-998603638";
 
 /**
- * Google Ads conversion for the contact form ("Submit lead form (icecubedigital.com)").
+ * Google Ads tag snippet requested by the SEO team for /thank-you/ ONLY —
+ * render it nowhere else. Same as their snippet:
  *
- * Render it ONLY on /thank-you/. The Google tag for AW-998603638 itself is
- * already loaded on every page by Tag Manager (GTM-K9WNLJ5), so this does not
- * load it again — it only reports the conversion. It runs in an effect, not a
- * one-shot inline <script>, so a second submission in the same visit (client-side
- * navigation back to this page) is counted too.
+ *   <script async src="https://www.googletagmanager.com/gtm.js?id=AW-998603638"></script>
+ *   <script>
+ *     window.dataLayer = window.dataLayer || [];
+ *     function gtag(){dataLayer.push(arguments);}
+ *     gtag('js', new Date());
+ *   </script>
+ *
+ * It does NOT send a conversion event, so it does not record a lead by itself.
+ * (Tag Manager GTM-K9WNLJ5 already loads this Ads tag site-wide.)
  */
 export default function GoogleAdsConversion() {
-  useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    // gtag() must push `arguments` (not an array) for the Google tag to read it.
-    function gtag() {
-      window.dataLayer.push(arguments);
-    }
-    gtag("event", "conversion", { send_to: CONVERSION });
-  }, []);
-
-  return null;
+  return (
+    <>
+      <Script src={`https://www.googletagmanager.com/gtm.js?id=${ADS_ID}`} strategy="afterInteractive" />
+      <Script id="google-ads-gtag-init" strategy="afterInteractive">
+        {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+      </Script>
+    </>
+  );
 }
