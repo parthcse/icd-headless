@@ -25,7 +25,7 @@ export default function ServicesBannerSection({ data }) {
       </div>
       <div className="container relative z-10 pt-space-mini mt-8 md:mt-0 xl:pt-0 grid lg:grid-cols-2 gap-space items-center">
         <div className="text-box leading-relaxed space-y-5 my-auto animate fadeUp">
-          <h1 className="font-48 font-bold leading-tight">{data.heading}</h1>
+          <h1 className="font-bold leading-tight">{data.heading}</h1>
           {data.paragraphs.map((p, i) => <p key={i}>{Array.isArray(p) ? renderParts(p) : p}</p>)}
           {data.checklistItems?.length > 0 && (
             <ul className="space-y-2 font-semibold">

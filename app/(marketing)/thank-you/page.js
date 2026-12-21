@@ -36,7 +36,7 @@ export default function ThankYouPage() {
               </svg>
             </span>
             <p className="mb-3 font-semibold uppercase tracking-[0.2em] text-primary">Message Received</p>
-            <h1 className="font-48 font-semibold leading-tight">Thank You!</h1>
+            <h1 className="font-semibold leading-tight">Thank You!</h1>
             <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">
               Thank you for contacting us, we will get back to you within 24 hours.
             </p>

@@ -11,7 +11,7 @@ const QUOTE_PATH =
 
 function QuoteDecoration() {
   return (
-    <div className="absolute left-[0.3em] top-[0.5em] -z-10 font-48 leading-none text-white/5 opacity-50 md:left-[0.6em] lg:left-[0.7em] lg:top-[0.6em] xl:left-[0.5em] xl:top-[0.5em]">
+    <div className="absolute left-[0.3em] top-[0.5em] -z-10 font-3rem leading-none text-white/5 opacity-50 md:left-[0.6em] lg:left-[0.7em] lg:top-[0.6em] xl:left-[0.5em] xl:top-[0.5em]">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="70"

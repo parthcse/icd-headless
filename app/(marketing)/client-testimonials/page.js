@@ -57,7 +57,7 @@ export default function ClientTestimonialsPage() {
           </div>
           <div className="container relative z-10 mx-auto max-w-4xl text-center animate fadeUp">
             <p className="mb-3 font-semibold uppercase tracking-[0.2em] text-primary">Client Testimonials</p>
-            <h1 className="font-48 font-semibold leading-tight">
+            <h1 className="font-semibold leading-tight">
               Loved by Clients Around the World
             </h1>
             <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-muted">

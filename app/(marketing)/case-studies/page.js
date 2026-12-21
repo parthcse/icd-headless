@@ -38,7 +38,7 @@ export default async function CaseStudiesPage() {
           </div>
           <div className="container relative z-10 mx-auto max-w-5xl py-8 text-center animate fadeUp">
             <p className="mb-3 font-semibold uppercase tracking-[0.2em] text-primary">A Selection Of</p>
-            <h1 className="font-48 font-semibold leading-tight">Our Best Work</h1>
+            <h1 className="font-semibold leading-tight">Our Best Work</h1>
             <p className="mx-auto mt-4 max-w-5xl leading-relaxed text-muted">
               We offer custom design and development services tailored to contribute in the growth of your
               online business. Our experienced team of designers and developers build websites that engage

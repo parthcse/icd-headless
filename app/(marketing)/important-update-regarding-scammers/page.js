@@ -56,7 +56,7 @@ export default function ScamAlertPage() {
           </div>
           <div className="container relative z-10 mx-auto max-w-3xl py-8 text-center animate fadeUp">
             <p className="mb-3 font-semibold uppercase tracking-[0.2em] text-primary">Security Notice</p>
-            <h1 className="font-48 font-semibold leading-tight">
+            <h1 className="font-semibold leading-tight">
               Important Update Regarding Scammers Impersonating Icecube Digital
             </h1>
           </div>

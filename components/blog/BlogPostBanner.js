@@ -77,7 +77,7 @@ export default function BlogPostBanner({ post }) {
         )}
 
         <h1
-          className="font-48 font-semibold leading-tight"
+          className="font-semibold leading-tight"
           dangerouslySetInnerHTML={{ __html: post.title }}
         />
 

@@ -44,7 +44,7 @@ export default function ServicesMilestoneSection({ data }) {
         <div className="gap-3 sm:gap-4 xl:gap-6 grid grid-cols-2 lg:grid-cols-4 text-center leading-relaxed small">
           {data.items.map((item, i) => (
             <div key={i} className="group px-4 py-5 sm:p-8 transition-all duration-500 bg-black-light animate zoomIn">
-              <div className="font-48 flex items-center justify-center mb-[0.2em] transition-all duration-500 group-hover:-translate-y-2">
+              <div className="font-3rem flex items-center justify-center mb-[0.2em] transition-all duration-500 group-hover:-translate-y-2">
                 {ICONS[item.icon]}
               </div>
               <h3 className="font-30 font-bold mb-0">{item.value}</h3>
