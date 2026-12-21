@@ -59,7 +59,7 @@ export default function ServicesTabs({ tabs }) {
                 aria-pressed={active}
                 onClick={(e) => select(e, tab.id)}
               >
-                <div className="icon group-hover:text-primary font-48 mb-[0.5em] md:mb-[0.3em] transition-all duration-500 group-hover:-translate-y-2">
+                <div className="icon group-hover:text-primary font-3rem mb-[0.5em] md:mb-[0.3em] transition-all duration-500 group-hover:-translate-y-2">
                   {tab.icon}
                 </div>
                 <p className="text-[1rem] leading-[1.3rem] md:text-[1em] md:leading-[inherit]">

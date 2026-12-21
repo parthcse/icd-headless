@@ -20,7 +20,7 @@ export default function SpecialHero({ eyebrow, heading, paragraphs, primary, sec
       <div className="container relative z-10 mt-8 grid items-center gap-space pt-space-mini md:mt-0 lg:grid-cols-2 xl:pt-0">
         <div className="text-box my-auto space-y-5 leading-relaxed animate fadeUp">
           {eyebrow && <p className="mb-0 text-sm font-semibold uppercase tracking-[0.15em] text-primary">{eyebrow}</p>}
-          <h1 className="font-48 font-bold leading-tight">{renderParts(heading)}</h1>
+          <h1 className="font-bold leading-tight">{renderParts(heading)}</h1>
           {paragraphs?.map((p, i) => <p key={i} className="text-muted">{Array.isArray(p) ? renderParts(p) : p}</p>)}
           <div className="flex flex-wrap items-center gap-4 pt-1">
             {primary && <CtaButton href={primary.href} label={primary.label} />}

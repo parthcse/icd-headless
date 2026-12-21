@@ -34,7 +34,7 @@ export default function ServicesAchievementsSection({ data }) {
         <div className="gap-4 xl:gap-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 text-center leading-relaxed small">
           {data.badges.map((badge) => (
             <div key={badge.name} className="group p-8 transition-all duration-500 bg-black-light animate zoomIn">
-              <div className="group-hover:text-primary font-48 mb-[0.4em] transition-all duration-500 group-hover:-translate-y-2">
+              <div className="group-hover:text-primary font-3rem mb-[0.4em] transition-all duration-500 group-hover:-translate-y-2">
                 {ICONS[badge.icon]}
               </div>
               <h3 className="font-22 font-bold mb-0">{badge.name}</h3>

@@ -50,7 +50,7 @@ export default function SitemapPage() {
           </div>
           <div className="container relative z-10 mx-auto max-w-3xl py-8 text-center animate fadeUp">
             <p className="mb-3 font-semibold uppercase tracking-[0.2em] text-primary">Sitemap</p>
-            <h1 className="font-48 font-semibold leading-tight">Icecube Digital Sitemap</h1>
+            <h1 className="font-semibold leading-tight">Icecube Digital Sitemap</h1>
             <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted">
               Every page in one place — browse our services, industries, work and resources.
             </p>

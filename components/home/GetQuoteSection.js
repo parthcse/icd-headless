@@ -18,7 +18,7 @@ export default function GetQuoteSection() {
           <div className="grid gap-2 text-lg lg:col-span-5">
             <div className="flex items-center gap-space-small border border-[#272727] px-space-small py-space-small lg:gap-6 lg:px-8 lg:py-6">
               <img loading="lazy"
-                className="max-h-[1em] max-w-[1em] shrink-0 pt-[0.15em] font-48"
+                className="max-h-[1em] max-w-[1em] shrink-0 pt-[0.15em] font-3rem"
                 src="/assets/icons/email-icon-orange.svg"
                 alt=""
               />
@@ -31,7 +31,7 @@ export default function GetQuoteSection() {
             </div>
             <div className="flex items-center gap-space-small border border-[#272727] px-space-small py-space-small lg:gap-6 lg:px-8 lg:py-6">
               <img loading="lazy"
-                className="max-h-[1em] max-w-[1em] shrink-0 pt-[0.15em] font-48"
+                className="max-h-[1em] max-w-[1em] shrink-0 pt-[0.15em] font-3rem"
                 src="/assets/icons/support-icon-orange.svg"
                 alt=""
               />
@@ -44,7 +44,7 @@ export default function GetQuoteSection() {
             </div>
             <div className="flex items-center gap-space-small border border-[#272727] px-space-small py-space-small lg:gap-6 lg:px-8 lg:py-6">
               <img loading="lazy"
-                className="max-h-[1em] max-w-[1em] shrink-0 pt-[0.15em] font-48"
+                className="max-h-[1em] max-w-[1em] shrink-0 pt-[0.15em] font-3rem"
                 src="/assets/icons/user-icon-orange.svg"
                 alt=""
               />

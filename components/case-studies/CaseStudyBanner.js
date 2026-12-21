@@ -15,7 +15,7 @@ export default function CaseStudyBanner({ title }) {
       </div>
       <div className="container relative z-10 mx-auto max-w-3xl py-6 text-center animate fadeUp">
         <p className="mb-3 font-semibold uppercase tracking-[0.2em] text-primary">Case Study</p>
-        <h1 className="font-48 font-semibold leading-tight">{title}</h1>
+        <h1 className="font-semibold leading-tight">{title}</h1>
       </div>
     </section>
   );

@@ -187,7 +187,7 @@ export default async function EcommerceFaqsPage() {
           </div>
           <div className="container relative z-10 mx-auto max-w-3xl py-8 text-center animate fadeUp">
             <p className="mb-3 font-semibold uppercase tracking-[0.2em] text-primary">Got Questions?</p>
-            <h1 className="font-48 font-semibold leading-tight">
+            <h1 className="font-semibold leading-tight">
               eCommerce Website Design &amp; Development FAQs
             </h1>
             <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted">

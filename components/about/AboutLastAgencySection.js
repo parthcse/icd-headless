@@ -11,7 +11,7 @@ export default function AboutLastAgencySection() {
         <div className="grid grid-cols-1 items-center gap-space-mini xl:gap-space lg:grid-cols-2">
           {/* Text — left */}
           <div className="animate fadeUp text-center lg:text-left">
-            <h2 className="font-48 mb-0 leading-tight">The Last Digital Marketing Agency</h2>
+            <h2 className="font-48 mb-0 leading-tight">The Last Digital <br />Marketing Agency</h2>
             <h3 className="font-48 mb-0 leading-tight text-primary">You&rsquo;ll Ever Need.</h3>
 
             <div className="mt-6 lg:mt-8">

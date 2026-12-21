@@ -64,7 +64,7 @@ export default async function TeamMemberPage({ params }) {
             {member.role && (
               <p className="mb-3 font-semibold uppercase tracking-[0.2em] text-primary">{member.role}</p>
             )}
-            <h1 className="font-48 font-semibold leading-tight">{member.name}</h1>
+            <h1 className="font-semibold leading-tight">{member.name}</h1>
           </div>
         </section>
 

@@ -44,7 +44,7 @@ export default async function PortfolioSinglePage({ params }) {
           </div>
           <div className="container relative z-10 mx-auto max-w-3xl py-8 text-center animate fadeUp">
             <p className="mb-3 font-semibold uppercase tracking-[0.2em] text-primary">Portfolio</p>
-            <h1 className="font-48 font-semibold leading-tight">{portfolio.title}</h1>
+            <h1 className="font-semibold leading-tight">{portfolio.title}</h1>
             {portfolio.label && (
               <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-muted">{portfolio.label}</p>
             )}
