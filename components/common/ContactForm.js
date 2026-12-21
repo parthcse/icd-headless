@@ -147,7 +147,7 @@ function detectCountry() {
  * email and the rest of the CF7 pipeline. A Cloudflare Turnstile widget provides
  * the spam token the form requires.
  */
-export default function ContactForm({ variant = "split", title, subtitle, btnArrow, animate = true, bordered = true, compact = false, onSuccess }) {
+export default function ContactForm({ variant = "split", title, subtitle, btnArrow, animate = true, bordered = true, compact = false, onSuccess, buttonLabel }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -465,7 +465,7 @@ export default function ContactForm({ variant = "split", title, subtitle, btnArr
         className={`btn btn-primary md:w-fit${isBanner ? " lg:mx-auto" : ""}`}
         disabled={loading}
       >
-        {loading ? "Sending…" : "Send Message"}
+        {loading ? "Sending…" : buttonLabel || "Send Message"}
         {!loading ? (
           <svg
             xmlns="http://www.w3.org/2000/svg"

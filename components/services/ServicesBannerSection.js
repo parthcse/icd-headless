@@ -40,14 +40,18 @@ export default function ServicesBannerSection({ data }) {
           {data.closingParagraph && <p>{data.closingParagraph}</p>}
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <ServiceCtaButton href={data.ctaHref} label={data.ctaLabel} btnArrow={data.btnArrow} />
-            <span className="text-muted font-semibold">OR</span>
-            <a href={data.phoneHref} className="btn btn-secondary">
-              <img src="/assets/icons/call-icon-orange.svg" alt="" /> {data.phoneLabel}
-            </a>
+            {data.phoneHref && (
+              <>
+                <span className="text-muted font-semibold">OR</span>
+                <a href={data.phoneHref} className="btn btn-secondary">
+                  <img src="/assets/icons/call-icon-orange.svg" alt="" /> {data.phoneLabel}
+                </a>
+              </>
+            )}
           </div>
         </div>
         <div className="relative">
-          <ContactForm variant="banner" title={data.formTitle} subtitle={data.formSubtitle} btnArrow={data.btnArrow} />
+          <ContactForm variant="banner" title={data.formTitle} subtitle={data.formSubtitle} btnArrow={data.btnArrow} buttonLabel={data.formButtonLabel} />
         </div>
       </div>
     </section>
