@@ -27,6 +27,11 @@
     ::-webkit-scrollbar-thumb {
         background-color: rgb(241 126 63); /* primary */
     }
+    /* Highlight behind selected text: primary orange instead of the browser's blue. */
+    ::selection {
+        background-color: rgb(241 126 63); /* primary */
+        color: #fff;
+    }
     body {
         @apply bg-black text-white font-gilroy font-normal text-base;
     }
