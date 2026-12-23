@@ -1,5 +1,20 @@
+import { Fragment } from "react";
 import ServiceCtaButton from "@/components/services/ServiceCtaButton";
 import CheckPrimaryIcon from "@/components/icons/CheckPrimaryIcon";
+import { linkAttrs } from "@/lib/link-attrs";
+
+// Lets `note` carry inline links / bold, like the other sections' text fields.
+function renderParts(parts) {
+  return parts.map((part, i) =>
+    typeof part === "string" ? (
+      <Fragment key={i}>{part}</Fragment>
+    ) : part.bold ? (
+      <strong key={i} className="font-semibold">{part.bold}</strong>
+    ) : (
+      <a key={i} href={part.href} {...linkAttrs(part.href)} className="text-primary font-semibold inline underline">{part.text}</a>
+    )
+  );
+}
 
 /**
  * Pricing packages section: one card per plan, each with a price header, a
@@ -21,7 +36,7 @@ export default function ServicesTablePackages({ data }) {
       : "md:grid-cols-2 lg:grid-cols-3";
 
   return (
-    <section className="services-table-packages full-section">
+    <section className="services-table-packages full-section" id={data.sectionId}>
       <div className="container">
         {(data.eyebrow || data.title || data.subtitle) && (
           <div className="heading-wrap animate fadeUp">
@@ -93,7 +108,7 @@ export default function ServicesTablePackages({ data }) {
           ))}
         </div>
 
-        {data.note && <p className="text-center max-w-4xl mx-auto mt-10 leading-relaxed text-muted">{data.note}</p>}
+        {data.note && <p className="text-center max-w-4xl mx-auto mt-10 leading-relaxed text-muted">{Array.isArray(data.note) ? renderParts(data.note) : data.note}</p>}
       </div>
     </section>
   );
