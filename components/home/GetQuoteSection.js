@@ -17,11 +17,9 @@ export default function GetQuoteSection() {
         <div className="grid grid-cols-1 gap-4 md:gap-space-small lg:grid-cols-12 xl:gap-x-20 animate fadeUp" style={{ animationDelay: "0.3s" }}>
           <div className="grid gap-2 text-lg lg:col-span-5">
             <div className="flex items-center gap-space-small border border-[#272727] px-space-small py-space-small lg:gap-6 lg:px-8 lg:py-6">
-              <img loading="lazy"
-                className="max-h-[1em] max-w-[1em] shrink-0 pt-[0.15em] font-3rem"
-                src="/assets/icons/email-icon-orange.svg"
-                alt=""
-              />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center">
+                <img loading="lazy" className="block max-h-full max-w-full" src="/assets/icons/email-icon-orange.svg" alt="" />
+              </span>
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">Email Us</p>
                 <a href="mailto:hello@icecubedigital.com" target="_blank" rel="noopener noreferrer">
@@ -30,22 +28,18 @@ export default function GetQuoteSection() {
               </div>
             </div>
             <div className="flex items-center gap-space-small border border-[#272727] px-space-small py-space-small lg:gap-6 lg:px-8 lg:py-6">
-              <img loading="lazy"
-                className="max-h-[1em] max-w-[1em] shrink-0 pt-[0.15em] font-3rem"
-                src="/assets/icons/clock-icon-orange.svg"
-                alt=""
-              />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center">
+                <img loading="lazy" className="block max-h-full max-w-full" src="/assets/icons/clock-icon-orange.svg" alt="" />
+              </span>
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">Quick Response</p>
                 <p>We reply within 24 hours</p>
               </div>
             </div>
             <div className="flex items-center gap-space-small border border-[#272727] px-space-small py-space-small lg:gap-6 lg:px-8 lg:py-6">
-              <img loading="lazy"
-                className="max-h-[1em] max-w-[1em] shrink-0 pt-[0.15em] font-3rem"
-                src="/assets/icons/shield-check-icon-orange.svg"
-                alt=""
-              />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center">
+                <img loading="lazy" className="block max-h-full max-w-full" src="/assets/icons/shield-check-icon-orange.svg" alt="" />
+              </span>
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">Free Consultation</p>
                 <p>No obligation, NDA on request</p>
