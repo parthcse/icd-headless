@@ -1,7 +1,7 @@
 /**
  * Shared top banner for every case study single page — both the CMS-driven
  * template (app/(marketing)/case-studies/[slug]/page.js) and bespoke local
- * case studies (e.g. .../mahesh-eng-works/page.js) render this, so the banner
+ * case studies (e.g. .../jewelry-direct/page.js) render this, so the banner
  * stays identical across all of them. Change it here, not in the pages.
  *
  * `title` is the case study heading (renders as the page <h1>).

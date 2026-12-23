@@ -2,7 +2,7 @@
  * Bespoke case study — Jewelry Direct.
  *
  * WHY THIS IS A STANDALONE ROUTE (not the ACF-driven [slug] template):
- * Same reasoning as mahesh-eng-works: the content is a long-form layout (a
+ * The content is a long-form layout (a
  * seven-row challenge matrix and ten numbered solution blocks) that reads far
  * better as a purpose-built page than as the generic caseStudiesFields render.
  * The copy here is ported verbatim from the CMS ACF groups on
