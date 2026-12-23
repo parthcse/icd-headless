@@ -7,7 +7,7 @@ export default function GetQuoteSection() {
         <div className="heading-wrap xl:pb-16 animate fadeUp">
           <h3 className="mb-0 font-48 font-normal">Let’s Work Together</h3>
           <h2 className="main-title mb-0">Get a Free Quote</h2>
-          <p className="mx-auto max-w-5xl">
+          <p className="mx-auto max-w-4xl">
             We’re thrilled to connect with you! Whether you’re looking to elevate your digital presence,
             innovate your brand, or explore new opportunities in the digital landscape, we’re here to make it
             happen.
@@ -32,27 +32,23 @@ export default function GetQuoteSection() {
             <div className="flex items-center gap-space-small border border-[#272727] px-space-small py-space-small lg:gap-6 lg:px-8 lg:py-6">
               <img loading="lazy"
                 className="max-h-[1em] max-w-[1em] shrink-0 pt-[0.15em] font-3rem"
-                src="/assets/icons/support-icon-orange.svg"
+                src="/assets/icons/clock-icon-orange.svg"
                 alt=""
               />
               <div className="min-w-0 flex-1">
-                <p className="font-semibold">Sales &amp; Support</p>
-                <a href="tel:+919106060593" target="_blank" rel="noopener noreferrer">
-                  +91 9106060593
-                </a>
+                <p className="font-semibold">Quick Response</p>
+                <p>We reply within 24 hours</p>
               </div>
             </div>
             <div className="flex items-center gap-space-small border border-[#272727] px-space-small py-space-small lg:gap-6 lg:px-8 lg:py-6">
               <img loading="lazy"
                 className="max-h-[1em] max-w-[1em] shrink-0 pt-[0.15em] font-3rem"
-                src="/assets/icons/user-icon-orange.svg"
+                src="/assets/icons/shield-check-icon-orange.svg"
                 alt=""
               />
               <div className="min-w-0 flex-1">
-                <p className="font-semibold">HR</p>
-                <a href="tel:+916352955623" target="_blank" rel="noopener noreferrer">
-                  +91 6352955623
-                </a>
+                <p className="font-semibold">Free Consultation</p>
+                <p>No obligation, NDA on request</p>
               </div>
             </div>
           </div>

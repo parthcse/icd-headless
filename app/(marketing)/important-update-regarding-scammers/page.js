@@ -17,8 +17,6 @@ export async function generateMetadata() {
 }
 
 const EMAIL = "hello@icecubedigital.com";
-const PHONE = "+91 9106060593";
-const WHATSAPP = "https://wa.me/919106060593";
 
 const OFFICIAL_CHANNELS = [
   { label: "Website", href: "/", text: "https://www.icecubedigital.com", internal: true },
@@ -99,9 +97,8 @@ export default function ScamAlertPage() {
 
               <h3>1. We don&rsquo;t use Telegram for communication.</h3>
               <p>
-                Icecube Digital&rsquo;s primary communication channels are email (<MailLink />) and phone
-                (<strong>{PHONE}</strong>). We will never reach out via platforms like Telegram or other messaging
-                services.
+                Icecube Digital&rsquo;s official communication channel is email (<MailLink />). We will never
+                reach out via platforms like Telegram or other messaging services.
               </p>
 
               <h3>2. We only offer jobs to applicants who applied to us.</h3>
@@ -116,7 +113,7 @@ export default function ScamAlertPage() {
               </ul>
               <p>
                 Avoid clicking on suspicious links. If you&rsquo;re unsure about an email&rsquo;s legitimacy, contact us
-                at <MailLink /> or call <strong>{PHONE}</strong>.
+                at <MailLink />.
               </p>
 
               <h3>3. We never ask employees, freelancers, or contractors for money.</h3>
@@ -164,7 +161,7 @@ export default function ScamAlertPage() {
 
               <p>
                 If you encounter suspicious communication claiming to be from Icecube Digital, report it immediately to{" "}
-                <MailLink /> or call <strong>{PHONE}</strong>. Stay alert and protect yourself from scams.
+                <MailLink />. Stay alert and protect yourself from scams.
               </p>
 
               <h2>What to Do If You Were Scammed or Received a Suspicious Email</h2>
@@ -174,7 +171,6 @@ export default function ScamAlertPage() {
               </p>
               <ul>
                 <li><strong>Email:</strong> <MailLink /></li>
-                <li><strong>Phone:</strong> <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">{PHONE}</a></li>
               </ul>
               <p>We will investigate and take the necessary steps to protect you, our company, our clients, and our team.</p>
 
@@ -195,8 +191,7 @@ export default function ScamAlertPage() {
               </ul>
 
               <p>
-                Join us in fighting scams by reporting any fraudulent activities to <MailLink /> or calling us at{" "}
-                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">{PHONE}</a>.
+                Join us in fighting scams by reporting any fraudulent activities to <MailLink />.
               </p>
             </div>
           </div>

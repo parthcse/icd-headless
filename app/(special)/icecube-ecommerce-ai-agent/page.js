@@ -122,7 +122,6 @@ export default function EcommerceAiAgentPage() {
             "Icecube Digital builds, trains and runs an AI assistant that installs onto your existing Magento, Shopify or WooCommerce store. It learns all of it — products, orders, policies and content — and answers shoppers instantly, in their own language. Grounded in your real data, so it never makes things up.",
           ]}
           primary={{ label: "Book a demo", href: "popup" }}
-          phone={{ label: "Call +91 91060 60593", href: "tel:+919106060593" }}
           rating={[
             { value: "5.0", label: "on Clutch" },
             { value: "4.9", label: "on GoodFirms" },
@@ -215,8 +214,6 @@ export default function EcommerceAiAgentPage() {
           text="See it answer your customers' questions."
           subtitle="Book a 30-minute demo and we'll show the add-on working on a store like yours — then map what it would take for yours."
           primary={{ label: "Book a demo", href: "popup" }}
-          secondary={{ label: "Chat on WhatsApp", href: "https://wa.me/919106060593" }}
-          phone={{ label: "Call +91 91060 60593", href: "tel:+919106060593" }}
         />
 
       </main>

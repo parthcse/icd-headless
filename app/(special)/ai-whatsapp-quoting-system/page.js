@@ -17,8 +17,6 @@ import FaqAccordion from "@/components/special/FaqAccordion";
 import CtaBand from "@/components/special/CtaBand";
 
 const URI = "/ai-whatsapp-quoting-system/";
-const WA = "https://api.whatsapp.com/send?phone=919106060593";
-const PHONE = { label: "Call +91 91060 60593", href: "tel:+919106060593" };
 
 // Rendered as their own band below the TrustStrip (not inside the hero).
 const STATS = [
@@ -140,7 +138,6 @@ export default function AiWhatsappQuotingSystemPage() {
             "An AI agent reads the customer's message, confirms the product and quantity, asks for anything missing, and drafts the order in your store — then sends the quote straight back in the same chat. A WhatsApp quoting system for any ecommerce store, built for your whole sales team and orchestrated end-to-end with n8n.",
           ]}
           primary={{ label: "Get a proposal", href: "popup" }}
-          secondary={{ label: "Chat with us", href: WA }}
           chips={["Meta WhatsApp Business API", "Draft orders & checkout", "n8n orchestration"]}
           media={<WhatsappChatDemo />}
         />
@@ -227,8 +224,6 @@ export default function AiWhatsappQuotingSystemPage() {
           text="Let's turn your WhatsApp into a quoting machine."
           subtitle="Tell us about your products, your store and how your team quotes today. We'll come back with a phased plan and a fixed proposal."
           primary={{ label: "Request a proposal", href: "popup" }}
-          secondary={{ label: "Message us on WhatsApp", href: WA }}
-          phone={PHONE}
         />
 
       </main>

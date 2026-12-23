@@ -144,7 +144,7 @@ icd-headless/
 ├── components/
 │   ├── layout/                  # Header, Footer
 │   ├── common/                  # ContactForm, SmoothScroll, RouteHandler, SiteSchema, PageSchema,
-│   │                            #   GetQuotePopup, WhatsAppButton, TrustedClientsSection, …
+│   │                            #   GetQuotePopup, TrustedClientsSection, …
 │   ├── services/                # ★ reusable "section" components consumed by the [slug] data files
 │   ├── special/                 # ★ bespoke dark-theme components for the app/(special)/ pages
 │   ├── home/ about/ blog/ portfolio/ case-studies/ testimonials/ contact/ …
@@ -272,7 +272,7 @@ There are **two** distinct "special" tiers, and they are not the same thing:
 | **FAQs** | `cs_faqs_title` (text) + `case_study_faqs` repeater: `csf_question` (textarea), `csf_answer` (WYSIWYG) | Fixed label "FAQs"; H2 = the title field. Reuses `ServicesFaqSection` (the service-page accordion) in its `label` heading mode. Rows with no question are skipped. |
 | **More Case Studies** | `related_case_studies_title` (text) + `related_case_studies` (relationship) | Fixed label; H2 = the title field. Reuses the `ServicesCaseStudySection` cards and its "More Case Studies" → `/case-studies/` button. ACF's return format for the relationship doesn't matter: WPGraphQL always returns a connection, and we read `databaseId`s. |
 
-Most case studies come from the CMS via the ACF template (`app/(marketing)/case-studies/[slug]/page.js`). But some are long-form, table-heavy layouts whose content does **not** fit the `caseStudiesFields` ACF groups (challenge matrix, numbered solution blocks, before/after comparison, analytics screenshots). For those, add a **literal route segment** — `app/(marketing)/case-studies/<slug>/page.js` — which wins over the sibling `[slug]` segment automatically. First (and so far only) example: **`mahesh-eng-works`**. The recipe:
+Most case studies come from the CMS via the ACF template (`app/(marketing)/case-studies/[slug]/page.js`). But some are long-form, table-heavy layouts whose content does **not** fit the `caseStudiesFields` ACF groups (challenge matrix, numbered solution blocks, before/after comparison, analytics screenshots). For those, add a **literal route segment** — `app/(marketing)/case-studies/<slug>/page.js` — which wins over the sibling `[slug]` segment automatically. First (and so far only) example: **`jewelry-direct`**. The recipe:
 - Content is ported into the page file itself as plain data consts (verbatim from the CMS page), rendered with local table/section helpers. No CMS fetch for the body.
 - Screenshots are downloaded into `public/assets/case-studies/<slug>/` (self-contained, covered by the `/assets` 30-day cache header).
 - Add the slug to **`BESPOKE_CASE_STUDY_SLUGS`** in `lib/case-studies.js` so `getAllCaseStudySlugs()` excludes it — otherwise the dynamic `[slug]` route also prerenders a broken, ACF-empty copy.

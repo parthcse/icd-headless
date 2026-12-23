@@ -123,8 +123,8 @@ These are hard-won from dozens of correction rounds. **Violating any one of thes
 
 - Do **not** default every button to "Request a free quote." Extract each section's **actual** live button label from its `gdlr-core-button` (it can sit 4000+ characters after the heading in the HTML — scan the whole section wrapper, not a short window). Examples seen: `"Request a Demo!"`, `"Get a free quote now!"`, `"Schedule a Meeting Today!"`, `"Request a free quote now!"`.
 - If a live section has **no** button, **omit** `ctaLabel` — don't invent one.
-- The **banner** button (`"Send me a proposal"`) + phone are common/standard — don't audit those.
-- **Buttons can appear on ANY section type — audit them all, not just `plainText`/`cta`.** `information`, `imageText`, `checkList`, `processSteps`, `leftIconBox`, `topIconBox`, and `scrollNavigation` all accept a `ctaLabel`/`ctaHref`/`btnArrow`. Real miss (2026-07): a Pittsburgh location page had its "Request a free quote" button on an **`information`** section that a plainText-only check skipped. **Mechanically diff** live buttons vs your `ctaLabel`s: list every `gdlr-core-button` label on live, map each to its nearest preceding section title, and confirm the matching data section carries that exact `ctaLabel`. Exclude the banner phone ("Or Call Us …") + "Send me a proposal", the caseStudy/portfolio card CTAs ("More Case Studies"/"More Portfolio"), and the common `ceoCta` button.
+- The **banner** button (`"Send me a proposal"`) is common/standard (phone buttons were removed site-wide — do not add `phoneLabel`/`phoneHref`) — don't audit those.
+- **Buttons can appear on ANY section type — audit them all, not just `plainText`/`cta`.** `information`, `imageText`, `checkList`, `processSteps`, `leftIconBox`, `topIconBox`, and `scrollNavigation` all accept a `ctaLabel`/`ctaHref`/`btnArrow`. Real miss (2026-07): a Pittsburgh location page had its "Request a free quote" button on an **`information`** section that a plainText-only check skipped. **Mechanically diff** live buttons vs your `ctaLabel`s: list every `gdlr-core-button` label on live, map each to its nearest preceding section title, and confirm the matching data section carries that exact `ctaLabel`. Exclude the banner "Send me a proposal", the caseStudy/portfolio card CTAs ("More Case Studies"/"More Portfolio"), and the common `ceoCta` button.
 
 ### 2.5 Title / eyebrow split (the 2-line rule)
 
@@ -285,8 +285,6 @@ banner: {
   closingParagraph: "optional final line",         // ? optional
   ctaLabel: "Send me a proposal",     // common — keep as-is
   ctaHref: "popup",
-  phoneLabel: "Call Us +91 9106060593",
-  phoneHref: "tel:+919106060593",
   formTitle: "Request a Free Quote",
   btnArrow: BTN_ARROW,
 }
@@ -713,7 +711,7 @@ Real mistakes made and corrected on this project — each one cost a rejection r
 const BTN_ARROW = "M0.703125 12.0312C0.494792 12.0312 0.3125 11.9792 0.15625 11.875C0.0520833 11.7188 0 11.5365 0 11.3281C0 11.1198 0.078125 10.9635 0.234375 10.8594L9.6875 1.32812H2.10938C1.90104 1.32812 1.71875 1.27604 1.5625 1.17188C1.45833 1.01562 1.40625 0.859375 1.40625 0.703125C1.40625 0.494792 1.45833 0.338542 1.5625 0.234375C1.71875 0.078125 1.90104 0 2.10938 0H11.3281C11.5365 0 11.6927 0.078125 11.7969 0.234375C11.9531 0.338542 12.0312 0.494792 12.0312 0.703125V9.92188C12.0312 10.1302 11.9531 10.3125 11.7969 10.4688C11.6927 10.5729 11.5365 10.625 11.3281 10.625C11.1198 10.625 10.9375 10.5729 10.7812 10.4688C10.6771 10.3125 10.625 10.1302 10.625 9.92188V2.42188L1.17188 11.875C1.06771 11.9792 0.911458 12.0312 0.703125 12.0312Z";
 ```
 
-**Standard banner constants:** `ctaLabel: "Send me a proposal"`, `ctaHref: "popup"`, `phoneLabel: "Call Us +91 9106060593"`, `phoneHref: "tel:+919106060593"`, `formTitle: "Request a Free Quote"`.
+**Standard banner constants:** `ctaLabel: "Send me a proposal"`, `ctaHref: "popup"`, `formTitle: "Request a Free Quote"`.
 
 **`ctaHref: "popup"`** is the standard button target (opens the quote popup) for every section button.
 

@@ -266,7 +266,7 @@ A specialist area covering made-to-measure product configuration, trade ordering
 ## Case Studies & Portfolio
 
 - [Case Studies](https://www.icecubedigital.com/case-studies/): Detailed write-ups of development, migration and SEO projects.
-- [Our Portfolio](https://www.icecubedigital.com/our-portfolio/): Client websites grouped by industry, including Vuba Stone, Vista Resin, Octavia Tea, House of Jewellery, Visor, Mia Shoes, Dr. Berg, Indian Rani, 8 Green Bottles, Kasperini and Dealer Market.
+- [Our Portfolio](https://www.icecubedigital.com/our-portfolio/): Client websites grouped by industry, including Vuba Stone, Vista Resin, Octavia Tea, House of Jewellery, Visor, Mia Shoes, Dr. Berg, 8 Green Bottles, Kasperini and Dealer Market.
 - [Client Testimonials](https://www.icecubedigital.com/client-testimonials/): Feedback from clients worldwide.
 
 ### Magento Projects
@@ -302,7 +302,6 @@ A specialist area covering made-to-measure product configuration, trade ordering
 - [Hemp Apotheke](https://www.icecubedigital.com/case-studies/hemp-apotheke/): SEO for a Santa Fe hemp dispensary; the case study reports a 232% increase in organic sales.
 - [ProductPhoto](https://www.icecubedigital.com/case-studies/product-photo/): SEO for a photography business; the case study reports a 300% increase in organic leads in six months.
 - [CEC Computech](https://www.icecubedigital.com/case-studies/cec-computech/): Healthcare SEO generating revenue cycle management and medical billing leads.
-- [Mahesh Eng. Works](https://www.icecubedigital.com/case-studies/mahesh-eng-works/): SEO for an industrial engineering company, growing organic traffic and qualified leads.
 - [Flex Painters](https://www.icecubedigital.com/case-studies/flex-painters/): Local SEO for a painting company.
 
 ---
@@ -393,8 +392,6 @@ Guides that diagnose frequent growth problems and explain how they are fixed.
 ## Contact & Business Information
 
 - **Email:** hello@icecubedigital.com
-- **Sales & Support:** +91 9106060593 (also on WhatsApp)
-- **HR:** +91 6352955623
 - **Enquiries:** Use the Contact Us page listed under Company Pages, or the "Get a free consultation" option on the homepage
 
 **Offices**

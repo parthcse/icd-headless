@@ -3,7 +3,6 @@ import RouteHandler from "@/components/common/RouteHandler";
 import SmoothScroll from "@/components/common/SmoothScroll";
 import GetQuotePopup from "@/components/common/GetQuotePopup";
 import CtaPopupDelegator from "@/components/common/CtaPopupDelegator";
-import WhatsAppButton from "@/components/common/WhatsAppButton";
 import SiteSchema from "@/components/common/SiteSchema";
 import Analytics from "@/components/common/Analytics";
 
@@ -74,7 +73,6 @@ export default function RootLayout({ children }) {
         {children}
         <GetQuotePopup />
         <CtaPopupDelegator />
-        <WhatsAppButton />
         <Script src="/js/load-design.js" strategy="afterInteractive" />
       </body>
     </html>
