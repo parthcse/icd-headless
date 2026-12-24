@@ -55,7 +55,7 @@ Custom online stores built around the client's products, catalog and buying proc
 - [eCommerce Website Design](https://www.icecubedigital.com/ecommerce-website-design-services/): Custom storefront design, redesigns and website audits for Shopify, Magento and WooCommerce stores.
 - [eCommerce Website Development](https://www.icecubedigital.com/ecommerce-website-development-services/): Bespoke store development covering platform selection, UI/UX, headless and PWA builds, payment and third-party integrations, and migrations on Shopify, Magento, WooCommerce and BigCommerce.
 - [Hire eCommerce Developers](https://www.icecubedigital.com/hire-ecommerce-designers-developers/): Dedicated eCommerce designers and developers on a hire basis.
-- [Website Maintenance](https://www.icecubedigital.com/website-maintenance-service/): Ongoing updates, fixes, security and performance care for live websites.
+- [Website Maintenance](https://www.icecubedigital.com/website-maintenance-packages/): Ongoing updates, fixes, security and performance care for live websites.
 
 ### Magento (Adobe Commerce)
 
