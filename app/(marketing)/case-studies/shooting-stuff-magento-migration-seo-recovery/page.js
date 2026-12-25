@@ -54,7 +54,6 @@ const ArrowIcon = () => (
 const INTRO = {
 	"kicker": "MAGENTO MIGRATION RECOVERY | TECHNICAL SEO",
 	"title": "How We Recovered Shooting Stuff’s Google Traffic After a Magento Migration Wiped Out 70% of Its Rankings",
-	"byline": "Project led by Nitin Devle, Digital Marketing Manager, Icecube Digital",
 	"lead": [
 		"Shooting Stuff sells firearms, ammunition, reloading equipment and shooting accessories online and from its store in Centurion, South Africa. In January 2025 a planned Magento upgrade cut the site’s Google traffic by more than half, and seven weeks of the usual fixes hadn’t brought it back.",
 		"This case study covers what actually caused the drop, what we fixed and in what order, how we worked with Shooting Stuff’s own team, and what the numbers looked like almost a year after our work ended. Every figure comes from Shooting Stuff’s Google Search Console and Google Analytics, or from Semrush, and is dated."
@@ -216,7 +215,7 @@ const SECTIONS = [
 			},
 			{
 				"t": "p",
-				"parts": "We switched the plan that day. Nitin went through the site a second time and had the first findings back to them by that evening. From then on the rule for the project was simple: find out what broke and fix it, then optimize."
+				"parts": "We switched the plan that day. SEO team went through the site a second time and had the first findings back to them by that evening. From then on the rule for the project was simple: find out what broke and fix it, then optimize."
 			}
 		]
 	},
@@ -876,7 +875,6 @@ const CTA = {
 	"button": "Talk to our SEO team"
 };
 
-const NOTE = "About the data. Search Console figures come from Shooting Stuff’s property (daily data from 12 August 2025 to 24 December 2026). Figures before August 2025 are from the client’s GA4 and Search Console screenshots shared during the project and from their written traffic report of 11 March 2025. Semrush figures use the South Africa database (desktop); counts for intermediate dates are read from Semrush’s chart and rounded. GA4 visitors and Search Console clicks are different measures and are labeled wherever they appear.";
 
 // ---------------------------------------------------------------------------
 // Presentational helpers
@@ -1177,8 +1175,7 @@ export default function ShootingStuffCaseStudy() {
             {/* Intro: summary, headline numbers and the project facts */}
             <div className="animate fadeUp">
               <p className="mb-3 font-semibold uppercase tracking-[0.2em] text-primary">{INTRO.kicker}</p>
-              <h2 className="mb-4 max-w-5xl font-36 font-semibold leading-tight">{INTRO.title}</h2>
-              <p className="mb-6 text-white/60">{INTRO.byline}</p>
+              <h2 className="mb-6 max-w-5xl font-36 font-semibold leading-tight">{INTRO.title}</h2>
               {INTRO.lead.map((p, i) => (
                 <p key={i} className={`mb-4 max-w-5xl ${i === 0 ? "text-lg text-white/90" : "text-white/75"}`}>
                   {p}
@@ -1262,7 +1259,6 @@ export default function ShootingStuffCaseStudy() {
                 <ArrowIcon />
               </Link>
             </div>
-            <p className="mx-auto mt-8 max-w-5xl text-sm text-white/50">{NOTE}</p>
           </div>
         </section>
 
