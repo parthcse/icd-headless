@@ -44,8 +44,8 @@ export default function WhyChooseUsSection() {
                   alt=""
                 />
               </figure>
-              <p className="counter text-[0.592em] font-semibold" data-target="2008">
-                0
+              <p className="counter text-[0.592em] font-semibold" data-start="2001" data-target="2008" suppressHydrationWarning>
+                2008
               </p>
               <p className="mt-2 font-22 font-normal xl:text-[0.27em]">Founded</p>
             </div>

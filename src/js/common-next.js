@@ -111,7 +111,7 @@ window.icdInitPage = function () {
 
   // Counters
   var counterSection = document.querySelector(".common-counter");
-  var counters = document.querySelectorAll(".counter");
+  var counters = document.querySelectorAll(".counter:not([data-start])");
   if (counterSection && counters.length) {
     var started = false;
     var startCounter = function () {
@@ -145,6 +145,40 @@ window.icdInitPage = function () {
       { threshold: 0.3 }
     );
     counterObserver.observe(counterSection);
+  }
+
+  // Year counters (data-start="2001" data-target="2008"): step one year at a time
+  // from data-start, slowing down near the end. Each one starts when it is on
+  // screen itself, because on mobile the stats are stacked. The server HTML holds
+  // the real year, so crawlers and no-JS visitors never see the start year.
+  var yearCounters = document.querySelectorAll(".counter[data-start]");
+  if (yearCounters.length) {
+    var yearObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          var year = +el.getAttribute("data-start");
+          var last = +el.getAttribute("data-target");
+          var wait = 150;
+          yearObserver.unobserve(el);
+          var step = function () {
+            el.innerText = year;
+            if (year < last) {
+              year += 1;
+              wait += 35;
+              setTimeout(step, wait);
+            }
+          };
+          step();
+        });
+      },
+      { threshold: 1 }
+    );
+    yearCounters.forEach(function (el) {
+      el.innerText = el.getAttribute("data-start");
+      yearObserver.observe(el);
+    });
   }
 
   // Scroll-in animations
