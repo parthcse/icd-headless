@@ -6,9 +6,12 @@ import GetQuoteSection from "@/components/home/GetQuoteSection";
 import BlogCard from "@/components/blog/BlogCard";
 import BlogPagination from "@/components/blog/BlogPagination";
 import AuthorProfileCard from "@/components/blog/AuthorProfileCard";
+import JsonLd from "@/components/common/JsonLd";
 import { getAuthorPage } from "@/lib/blog";
 import { getAuthorInfo } from "@/lib/authors";
 import { stripHtml } from "@/lib/wp-text";
+import { buildAuthor } from "@/lib/article-schema";
+import { buildPageGraph } from "@/lib/page-graph";
 
 export const revalidate = 600;
 
@@ -105,6 +108,18 @@ export default async function AuthorArchivePage({ params }) {
 
         <GetQuoteSection />
       </main>
+      {pageNum === 1 && (
+        <JsonLd
+          data={buildPageGraph({
+            type: "ProfilePage",
+            uri: basePath,
+            name: info.seo?.title || `Posts by ${info.name} | Icecube Digital Blog`,
+            description: info.seo?.description,
+            crumbs: [["Blog", "/blog/"], [info.name]],
+            mainEntity: buildAuthor({ name: info.name, slug: author }),
+          })}
+        />
+      )}
       <Footer />
     </>
   );

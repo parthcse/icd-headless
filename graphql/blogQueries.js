@@ -16,6 +16,8 @@ const POST_CORE = `
   databaseId
   title
   date
+  dateGmt
+  modifiedGmt
   uri
   content
   author {

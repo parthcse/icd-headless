@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import GetQuoteSection from "@/components/home/GetQuoteSection";
+import JsonLd from "@/components/common/JsonLd";
 import { getTeamMember, getTeamMembers } from "@/lib/team";
 import { canonicalUrl } from "@/lib/seo";
 import { TEAM_META } from "@/lib/team-meta";
+import { buildTeamSchema } from "@/lib/team-schema";
 import { stripHtml, truncateWords } from "@/lib/wp-text";
 
 export const revalidate = 600;
@@ -15,19 +17,20 @@ export async function generateStaticParams() {
   return members.map((m) => ({ slug: m.slug }));
 }
 
+function getMeta(m) {
+  return TEAM_META[m.slug] || {
+    title: m.role ? `${m.name} — ${m.role} | Icecube Digital` : `${m.name} | Icecube Digital`,
+    description:
+      truncateWords(stripHtml(m.bioHtml), 30) ||
+      `Meet ${m.name}${m.role ? `, ${m.role}` : ""} at Icecube Digital.`,
+  };
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const m = await getTeamMember(slug);
   if (!m) return { title: "Team | Icecube Digital" };
-  if (TEAM_META[slug]) return { ...TEAM_META[slug], alternates: { canonical: canonicalUrl(`/team/${slug}/`) } };
-  const title = m.role ? `${m.name} — ${m.role} | Icecube Digital` : `${m.name} | Icecube Digital`;
-  return {
-    title,
-    description:
-      truncateWords(stripHtml(m.bioHtml), 30) ||
-      `Meet ${m.name}${m.role ? `, ${m.role}` : ""} at Icecube Digital.`,
-    alternates: { canonical: canonicalUrl(`/team/${slug}/`) },
-  };
+  return { ...getMeta(m), alternates: { canonical: canonicalUrl(`/team/${slug}/`) } };
 }
 
 const BackArrow = () => (
@@ -163,6 +166,7 @@ export default async function TeamMemberPage({ params }) {
 
         <GetQuoteSection />
       </main>
+      <JsonLd data={buildTeamSchema(member, getMeta(member))} />
       <Footer />
     </>
   );

@@ -150,7 +150,7 @@ icd-headless/
 │   ├── home/ about/ blog/ portfolio/ case-studies/ testimonials/ contact/ …
 │   └── icons/
 ├── lib/
-│   ├── site-schema.js           # ★ Site-wide JSON-LD (LocalBusiness + WebSite + Organization) — edit here
+│   ├── site-schema.js           # ★ Site-wide JSON-LD (one Organization + WebSite) — edit here
 │   ├── services/                # ★ 175 page data files, grouped by category folder
 │   │   ├── index.js             #   the registry: imports + MAP (slug → data) + getServiceData()
 │   │   ├── common-section/      #   shared section presets (milestone, achievements, ourClients, ceoCta)
@@ -294,7 +294,7 @@ Most case studies come from the CMS via the ACF template (`app/(marketing)/case-
 
 - **Per-page Yoast SEO:** `generateMetadata` → `getYoastMetadataByUri(uri)` (`lib/seo.js`) pulls title / description / OG / Twitter from the CMS. **Canonical** is always emitted: Yoast's GraphQL canonical comes back empty, so every page falls back to a **self-referencing `www` canonical** (`https://www.icecubedigital.com/<path>/`, via `PUBLIC_ORIGIN`).
 - **Indexability is decoupled from the CMS** *(important — read this):* the frontend is **indexable by DEFAULT** and does **not** inherit Yoast's `noindex`. Only paths listed in **`NOINDEX_PATHS`** (`lib/seo.js`, currently `/thank-you/`) emit `noindex, follow`. This is deliberate: WordPress "Discourage search engines" can stay **ON** to hide the `cms.` backend without ever noindexing the live front-end. Add a path to `NOINDEX_PATHS` to noindex a page.
-- **Site-wide JSON-LD:** `lib/site-schema.js` (LocalBusiness + WebSite + Organization) is rendered on every page by `<SiteSchema/>` in the root layout. **Edit the schema there.**
+- **Site-wide JSON-LD:** `lib/site-schema.js` (one Organization + WebSite) is rendered on every page by `<SiteSchema/>` in the root layout. **Edit the schema there.**
 - **Per-page JSON-LD:** the WordPress ACF field `seo_schema_data` (GraphQL `pageFields.seoSchemaData`) is fetched by `getPageSchemaByUri` and rendered right before the footer by **`<PageSchema uri/>`** (on `[slug]`, home, and standalone routes). Renders nothing when the field is empty; wraps bare JSON in a `<script type="application/ld+json">` if the editor omitted the tag.
 - **Sitemap:** `proxy.js` (the Next 16 "proxy" file convention — formerly `middleware.js`) proxies Yoast's `/sitemap*.xml` from the CMS and rewrites `cms.` → `www.` (keeping `/wp-content/` media on the CMS). It also proxies Yoast's XSL stylesheet at same-origin **`/sitemap.xsl`** (and repoints the sitemap at it) so the styled sitemap view renders — browsers block cross-origin XSLT, which otherwise blanks/hangs the view. Two behaviours to know:
   - **`/sitemap.xml` 301-redirects to `/sitemap_index.xml`** (matching Yoast's default) so there's a single canonical sitemap URL instead of the same index served at two URLs. Submit `/sitemap_index.xml` to Search Console.
@@ -305,18 +305,19 @@ Most case studies come from the CMS via the ACF template (`app/(marketing)/case-
 
 ### JSON-LD structure — don't "tidy" this (it's deliberate)
 
-`lib/site-schema.js` emits **two separate `<script>` tags**, and that separation is load-bearing:
-
-1. **`@graph`** → `LocalBusiness` (carries the `aggregateRating`) + `WebSite`
-2. **standalone `Organization`** (no rating)
-
-**Do not merge the Organization into the `@graph`.** When both "Icecube Digital" entities sit in one graph and cross-link by `@id`, Google attributes the single rating to *both* and the Rich Results Test reports **"Review has multiple aggregate ratings" / 2 invalid items**. Keeping them in separate scripts is what makes it validate — this mirrors the WordPress/Yoast layout that Google already accepts.
+`lib/site-schema.js` emits **one `<script>`**: an `@graph` with a single **Organization** (`@id` …/#organization, the one company entity) and the `WebSite` that names it as publisher. There is **no LocalBusiness**, and deliberately **no `aggregateRating`/`Review`, `priceRange`, `geo`, `openingHoursSpecification`, `department` or telephone** — a self-assigned rating is self-serving (not eligible for stars) and phone numbers are removed sitewide. Do not re-add them, nor split the company into a second entity.
 
 Related rules enforced in code:
 
-- **`cleanYoastSchema()`** (`lib/seo.js`) repairs Yoast's breadcrumbs: Yoast omits `item` from the last crumb, which is invalid on the home page (a single crumb) and flagged elsewhere. We fill `item` on **every** crumb with the page's own URL. It also drops Yoast's duplicate `WebSite` node and strips `SearchAction` (the site has no search).
-- **`PageSchema`** strips any `aggregateRating` out of the per-page CMS schema (`seoSchemaData`). Service pages ship a `Product` schema with its own rating, which would be a **second** rating on the page — exactly the conflict above. The site-wide LocalBusiness rating is the single source.
-- A self-asserted company rating **won't render stars** in Google regardless (self-serving reviews are ignored for `Organization`/`LocalBusiness`) — it's kept because it validates, not because it will show.
+- **`cleanYoastSchema()`** (`lib/seo.js`) repairs Yoast's breadcrumbs: Yoast omits `item` from the last crumb, so we fill `item` on **every** crumb with the page's own URL. The home page's one-item breadcrumb is dropped (Google requires two). It also drops Yoast's duplicate `WebSite` node and strips `SearchAction` (the site has no search).
+- **`PageSchema`** strips any `aggregateRating` out of the per-page CMS schema (`seoSchemaData`), so a rating pasted into WordPress never reaches the page.
+- **FAQPage schema:** automatic. Any service page or blog post with a FAQ section gets it, built from the FAQs the page shows (`lib/faq-schema.js`). FAQPage code stored in WordPress is ignored, so nothing needs adding there. Exception: posts whose FAQs are typed into the body instead of the post FAQ fields still need the pasted code.
+- **BlogPosting schema:** automatic for every blog post, built from its H1, byline, dates, featured image and Yoast description (`lib/article-schema.js`). It replaces Yoast's own `Article` node (same `@id`) and any BlogPosting code pasted into the post content. Add new authors to `TEAM_SLUG` there; a post by "Admin" or with no author is credited to Icecube Digital.
+- **WebPage + BreadcrumbList:** come from Yoast. `PAGE_TYPES` in `lib/seo.js` turns the about, contact, blog and portfolio pages into AboutPage / ContactPage / CollectionPage. Pages WordPress does not know (the blinds pages) and blog category / author pages get them from `lib/page-graph.js` instead. Paginated archives (`/page/N/`) carry only the site-wide schema on purpose.
+- **Team profile schema:** `/team/<slug>/` gets ProfilePage + Person + BreadcrumbList from the CMS profile (`lib/team-schema.js`). The Person `@id` is shared with the Organization founders and blog authors.
+- **Look-alike letters:** Cyrillic letters pasted into WordPress copy are turned into Latin ones for every GraphQL result (`lib/latin.js`, used in `lib/apollo-client.js`). URLs are left alone.
+- **VideoObject schema:** stays in WordPress, but `lib/video-schema.js` corrects the YouTube thumbnail, embed URL and publisher on output, and the length of the three testimonial videos.
+- **Service schema (service / packages / city pages):** `PageSchema` always drops CMS `Product` nodes and, for URLs listed in `lib/service-schema-data.js` (from the schema audit matrix), replaces old Service blocks with one generated Service (`lib/service-schema.js`; provider = the one Organization). SEO-authored Service nodes that already have an `@id` and `serviceType` (the USA city pages) are kept. `areaServed` and `offers` come from the data file; offers must match prices visible on the page (the two Australia packages pages have none until their currency is confirmed). To add a page, add a line to the data file.
 
 ---
 
@@ -526,7 +527,7 @@ Deploys to **cPanel** (Node running `next start`) — *not* Vercel. Deploy is `g
 - **Titles come from Yoast, not the data file.** `generateMetadata` spreads the Yoast result *over* `data.pageTitle`/`metaDescription`, so those are only fallbacks. Editing `pageTitle` won't change the live `<title>` — change it in WordPress.
 - **`{{year}}` for "current year" copy** — never hardcode it, and never token-ise a statistic or dated fact. See [Dynamic year token](#dynamic-year-token).
 - **Redirects live in `lib/redirects.mjs`** (301s). A bare `*` in a source is invalid — use `:path*`. See [Redirects](#redirects-legacy-urls).
-- **Don't merge the standalone `Organization` into the site-schema `@graph`** — it re-breaks Rich Results with duplicate aggregate ratings. See [JSON-LD structure](#json-ld-structure--dont-tidy-this-its-deliberate).
+- **Keep ONE company entity in the site schema** (Organization, `@id` …/#organization) — no LocalBusiness, no rating. See [JSON-LD structure](#json-ld-structure--dont-tidy-this-its-deliberate).
 - **Editing `next.config.mjs` (or `lib/redirects.mjs`) requires a dev-server restart** — config is read once at boot, so changes are invisible until you restart.
 - **Turbopack sometimes misses `sed -i` edits.** If a data-file change doesn't show up, it's a stale dev cache, not your code — restart the dev server. Watch for `Port 3000 is in use … using 3001` / `Unable to acquire lock`: a zombie `next dev` is still holding the port and you'll be testing the *old* build. Kill it by PID.
 - **Below-the-fold `<img>` needs `loading="lazy"`** — React 19 auto-emits a `<link rel="preload">` for every server-rendered image, which triggers Chrome's "preloaded but not used" warning and wastes bandwidth. This compounds badly with client-side navigation: the console never clears, so every page you visit stacks more warnings.

@@ -227,7 +227,7 @@ export default function AiWhatsappQuotingSystemPage() {
         />
 
       </main>
-      <PageSchema uri={URI} />
+      <PageSchema uri={URI} faqs={FAQS} />
       <Footer />
     </>
   );

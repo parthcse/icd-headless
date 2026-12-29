@@ -12,6 +12,8 @@ import FaqAccordion from "@/components/common/FaqAccordion";
 import { getBlogPost, getRelatedPosts } from "@/lib/blog";
 import { getYoastMetadataByUri } from "@/lib/seo";
 import YoastSchema from "@/components/common/YoastSchema";
+import { syncPostFaqSchema } from "@/lib/faq-schema";
+import { buildArticleSchema, stripStoredArticleSchema } from "@/lib/article-schema";
 import { stripHtml, truncateWords, internalPath, siteOrigin, absolutizeWpMedia } from "@/lib/wp-text";
 
 export const revalidate = 600;
@@ -47,6 +49,8 @@ export default async function BlogPostPage({ params }) {
     .filter((f) => f?.postFaqQuestion)
     .map((f) => ({ question: f.postFaqQuestion, answerHtml: absolutizeWpMedia(f.postFaqAnswer) }));
 
+  const { html: contentHtml, faqSchema } = syncPostFaqSchema(post.content, faqs);
+
   const article = (
     <article className="order-1 min-w-0 lg:order-2">
       {featured && (
@@ -56,7 +60,7 @@ export default async function BlogPostPage({ params }) {
           className="mb-8 w-full rounded-xl object-cover"
         />
       )}
-      <div className="blog-content" dangerouslySetInnerHTML={{ __html: absolutizeWpMedia(post.content) }} />
+      <div className="blog-content" dangerouslySetInnerHTML={{ __html: absolutizeWpMedia(stripStoredArticleSchema(contentHtml)) }} />
 
       {faqs.length > 0 && (
         <section className="blog-faq mt-12">
@@ -78,7 +82,7 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <>
-      <YoastSchema uri={`/blog/${slug}/`} />
+      <YoastSchema uri={`/blog/${slug}/`} article={buildArticleSchema(post, slug)} />
       <Header />
       <main>
         <BlogPostBanner post={post} />
@@ -107,6 +111,12 @@ export default async function BlogPostPage({ params }) {
 
         <GetQuoteSection />
       </main>
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
+        />
+      )}
       <Footer />
     </>
   );

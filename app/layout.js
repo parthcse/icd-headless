@@ -54,7 +54,7 @@ export default function RootLayout({ children }) {
             into styles/input.css and inlined into output.css at build time — three
             separate <link>s meant three blocking round trips on every page. */}
         <link rel="stylesheet" href="/css/output.css" />
-        {/* Site-wide JSON-LD structured data (LocalBusiness, WebSite, Organization). Edit lib/site-schema.js */}
+        {/* Site-wide JSON-LD structured data (one Organization + WebSite). Edit lib/site-schema.js */}
         <SiteSchema />
       </head>
       <body>

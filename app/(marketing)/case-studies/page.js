@@ -1,5 +1,5 @@
 import Header from "@/components/layout/Header";
-import YoastSchema from "@/components/common/YoastSchema";
+import JsonLd from "@/components/common/JsonLd";
 import Footer from "@/components/layout/Footer";
 import PageSchema from "@/components/common/PageSchema";
 import GetQuoteSection from "@/components/home/GetQuoteSection";
@@ -8,16 +8,19 @@ import CaseStudyGallery from "@/components/case-studies/CaseStudyGallery";
 import CaseStudyClientsSection from "@/components/case-studies/CaseStudyClientsSection";
 import CaseStudyTestimonials from "@/components/case-studies/CaseStudyTestimonials";
 import { getCaseStudyCategories, getCaseStudyPage } from "@/lib/case-studies";
-import { getYoastMetadataByUri } from "@/lib/seo";
+import { canonicalUrl } from "@/lib/seo";
+import { buildPageGraph } from "@/lib/page-graph";
 
-export async function generateMetadata() {
-  const yoast = await getYoastMetadataByUri("/case-studies/");
-  return yoast || {
-  title: "eCommerce Case Studies: SEO, PPC and Web Development",
-  description:
-    "Browse our eCommerce case studies by industry, from healthcare and HVAC to jewelry and furniture. Read the client's problem, then see how we fixed it.",
+// WordPress treats /case-studies/ as an archive, so Yoast has no page metadata for it.
+const TITLE = "eCommerce Case Studies: SEO, PPC and Web Development";
+const DESCRIPTION =
+  "Browse our eCommerce case studies by industry, from healthcare and HVAC to jewelry and furniture. Read the client's problem, then see how we fixed it.";
+
+export const metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: canonicalUrl("/case-studies/") },
 };
-}
 
 export default async function CaseStudiesPage() {
   const [categories, firstPage] = await Promise.all([
@@ -27,7 +30,15 @@ export default async function CaseStudiesPage() {
 
   return (
     <>
-      <YoastSchema uri="/case-studies/" />
+      <JsonLd
+        data={buildPageGraph({
+          type: "CollectionPage",
+          uri: "/case-studies/",
+          name: TITLE,
+          description: DESCRIPTION,
+          crumbs: [["Case Studies"]],
+        })}
+      />
       <Header />
       <main>
         {/* Top section */}

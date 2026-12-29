@@ -191,14 +191,25 @@ export default async function ServicePage({ params }) {
 
   return (
     <>
-      <YoastSchema uri={`/${slug}/`} />
+      <YoastSchema
+        uri={`/${slug}/`}
+        page={{
+          name: data.pageTitle,
+          description: data.metaDescription,
+          crumbs: [[typeof data.banner?.heading === "string" ? data.banner.heading : data.pageTitle]],
+        }}
+      />
       <Header />
       <main>
         {order.map((key) => (
           <Fragment key={key}>{SECTION_RENDERERS[key]?.(data)}</Fragment>
         ))}
       </main>
-      <PageSchema uri={`/${slug}/`} />
+      <PageSchema
+        uri={`/${slug}/`}
+        description={data.metaDescription}
+        faqs={[...(data.faq?.items || []), ...(data.faqSecondary?.items || [])]}
+      />
       <Footer />
     </>
   );

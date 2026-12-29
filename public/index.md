@@ -81,7 +81,6 @@ Magento is one of IceCube Digital's primary platforms, used for complex catalogs
 - [Shopify Plus SEO](https://www.icecubedigital.com/shopify-plus-seo-services/): SEO for Shopify Plus stores.
 - [Shopify Plus Support & Maintenance](https://www.icecubedigital.com/shopify-plus-support-and-maintenance-services/): Ongoing support for Shopify Plus stores.
 - [Hire Shopify Plus Developers](https://www.icecubedigital.com/hire-shopify-plus-developers/): Dedicated Shopify Plus developers.
-- [Shopify Development UK](https://www.icecubedigital.com/shopify-development-company-uk/): Shopify development for UK businesses.
 
 ### WooCommerce & WordPress
 

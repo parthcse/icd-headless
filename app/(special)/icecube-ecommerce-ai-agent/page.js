@@ -217,7 +217,7 @@ export default function EcommerceAiAgentPage() {
         />
 
       </main>
-      <PageSchema uri={URI} />
+      <PageSchema uri={URI} faqs={FAQS} />
       <Footer />
     </>
   );

@@ -1,4 +1,7 @@
-import { getPageSchemaByUri } from "@/lib/seo";
+import { getPageSchemaByUri, getYoastMetadataByUri } from "@/lib/seo";
+import { buildFaqSchema } from "@/lib/faq-schema";
+import { buildServiceSchema, cleanServiceNodes, hasServiceSchema } from "@/lib/service-schema";
+import { repairVideoNodes } from "@/lib/video-schema";
 
 /**
  * Renders a page's own JSON-LD schema, pulled from the WordPress ACF
@@ -12,14 +15,22 @@ import { getPageSchemaByUri } from "@/lib/seo";
  * treat the whole value as the JSON body and wrap it — so the schema is always
  * valid even when the editor pasted only the JSON.
  *
- * @param {{ uri: string }} props - WP path with trailing slash, e.g. "/ai-in-ecommerce-solutions/".
+ * Product nodes are always dropped (this site sells services). On pages listed in
+ * lib/service-schema-data.js the old Service nodes are replaced by one generated
+ * Service (see lib/service-schema.js).
+ *
+ * FAQPage markup is built from `faqs`, the items the page shows; a FAQPage stored in
+ * WordPress is ignored (see lib/faq-schema.js).
+ *
+ * @param {{ uri: string, description?: string, faqs?: object[] }} props - WP path with trailing slash,
+ *   e.g. "/ai-in-ecommerce-solutions/". `description` is the fallback page
+ *   description for the generated Service (Yoast's is preferred).
  */
 /**
  * Recursively delete every `aggregateRating` from a parsed JSON-LD node. The
  * per-page CMS schema (e.g. a Product) often carries its OWN aggregateRating,
- * which duplicates the site-wide LocalBusiness rating (lib/site-schema.js) and
- * makes Google report two ratings per page. The site-wide rating is kept as the
- * single source, so we strip it out of the per-page schema here.
+ * which is self-assigned review markup the site no longer emits (lib/site-schema.js
+ * carries none), so we strip it out of the per-page schema here.
  */
 function stripAggregateRating(node) {
   if (Array.isArray(node)) {
@@ -70,9 +81,10 @@ function escapeControlChars(text) {
   return out;
 }
 
-export default async function PageSchema({ uri }) {
+export default async function PageSchema({ uri, description, faqs }) {
   const raw = await getPageSchemaByUri(uri);
-  if (!raw) return null;
+  const managed = hasServiceSchema(uri);
+  if (!raw && !managed && !faqs?.length) return null;
 
   const re = /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi;
   const bodies = [];
@@ -82,7 +94,7 @@ export default async function PageSchema({ uri }) {
     if (body) bodies.push(body);
   }
   // No <script> wrapper found → the raw value is the JSON body itself.
-  if (bodies.length === 0) bodies.push(raw);
+  if (bodies.length === 0 && raw) bodies.push(raw);
 
   // Remove any per-page aggregateRating so it doesn't duplicate the site-wide one.
   // Two passes: parse as-is, then retry after escaping raw control characters
@@ -90,13 +102,16 @@ export default async function PageSchema({ uri }) {
   // A block that still won't parse is DROPPED rather than emitted: it is broken
   // JSON-LD that Google can't use anyway, and emitting it re-introduces the
   // duplicate rating. Fix the source field in WordPress and it returns.
+  const state = { hasService: false };
   const cleaned = bodies
     .map((body) => {
       for (const candidate of [body, escapeControlChars(body)]) {
         try {
           const parsed = JSON.parse(candidate);
           stripAggregateRating(parsed);
-          return JSON.stringify(parsed);
+          repairVideoNodes(parsed);
+          const kept = cleanServiceNodes(parsed, uri, state);
+          return kept ? JSON.stringify(kept) : null;
         } catch {
           /* try the next candidate */
         }
@@ -104,6 +119,17 @@ export default async function PageSchema({ uri }) {
       return null;
     })
     .filter(Boolean);
+
+  // Service pages: add the generated Service unless the CMS already carries a
+  // valid one (the SEO-authored city pages).
+  if (managed && !state.hasService) {
+    const yoast = await getYoastMetadataByUri(uri);
+    const service = buildServiceSchema(uri, yoast?.description || description);
+    if (service) cleaned.push(JSON.stringify(service));
+  }
+
+  const faqSchema = buildFaqSchema(faqs);
+  if (faqSchema) cleaned.push(JSON.stringify(faqSchema));
 
   return (
     <>
