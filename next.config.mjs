@@ -19,6 +19,15 @@ function toDestination(to) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
+  // Build at most a few pages at a time. By default Next starts one worker per CPU
+  // core with 8 pages each, which on the live server is enough to overload the CMS
+  // on the same machine (see BUILD_RETRY_WAITS_MS in lib/apollo-client.js). The
+  // longer page timeout leaves room for those retries.
+  staticPageGenerationTimeout: 300,
+  experimental: {
+    staticGenerationMaxConcurrency: 4,
+    staticGenerationMinPagesPerWorker: 130,
+  },
   images: {
     remotePatterns: [
       {
