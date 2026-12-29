@@ -44,15 +44,14 @@ export default function WhyChooseUsSection() {
                   alt=""
                 />
               </figure>
-              <p className="counter text-[0.592em] font-semibold" data-target="14" data-suffix="+">
+              <p className="counter text-[0.592em] font-semibold" data-target="2008">
                 0
               </p>
-              <p className="mt-2 font-22 font-normal xl:text-[0.27em]">Years</p>
+              <p className="mt-2 font-22 font-normal xl:text-[0.27em]">Founded</p>
             </div>
             <div className="discription border-t border-[#202020] pt-space-small xl:pt-10">
               <p>
-                Over 14 years as an independent eCommerce agency. With more than a decade of industry experience, we&apos;ve
-                successfully delivered scalable digital solutions for startups, SMBs, and enterprise businesses.
+                An independent eCommerce agency since 2008. We&apos;ve successfully delivered scalable digital solutions for startups, SMBs, and enterprise businesses.
               </p>
             </div>
           </div>

@@ -31,7 +31,7 @@ export default function TrustedClientsSection() {
         <div className="heading-wrap animate fadeUp xl:pb-16">
           <h3 className="font-48">Our</h3>
           <h2 className="main-title">Trusted Clients</h2>
-          <p>Clients who have worked with. They trust IceCube Digital for over 10 years.</p>
+          <p>Clients who have trusted IceCube Digital since 2008.</p>
         </div>
         <div className="main-title animate fadeUp grid grid-cols-4 gap-2 text-center md:gap-4 lg:grid-cols-5 lg:gap-6">
           {CLIENT_LOGOS.map((src) => (

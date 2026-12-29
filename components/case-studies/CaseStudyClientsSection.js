@@ -13,7 +13,7 @@ export default function CaseStudyClientsSection() {
           <h3 className="mb-0 font-48 font-normal"></h3>
           <h2 className="main-title mb-0">Our Clients</h2>
           <p className="mx-auto max-w-2xl">
-            Clients who have worked with. They trust IceCube Digital for over 10 years.
+            Clients who have trusted IceCube Digital since 2008.
           </p>
         </div>
 

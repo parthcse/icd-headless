@@ -125,7 +125,7 @@ export default function EcommerceAiAgentPage() {
           rating={[
             { value: "5.0", label: "on Clutch" },
             { value: "4.9", label: "on GoodFirms" },
-            { value: "14 yrs", label: "in ecommerce" },
+            { value: "Since 2008", label: "in ecommerce" },
           ]}
           stats={[
             { value: "24/7", label: "Always answering shoppers" },

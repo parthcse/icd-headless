@@ -26,6 +26,7 @@ import CaseStudyBanner from "@/components/case-studies/CaseStudyBanner";
 import CaseStudyTestimonials from "@/components/case-studies/CaseStudyTestimonials";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { canonicalUrl } from "@/lib/seo";
+import { ORGANIZATION_ID } from "@/lib/site-schema";
 import { linkAttrs } from "@/lib/link-attrs";
 
 const SITE = "https://www.icecubedigital.com";
@@ -1143,7 +1144,7 @@ const SCHEMA = {
       dateModified: PUBLISHED,
       mainEntityOfPage: `${SITE}${URI}`,
       author: { "@type": "Person", name: "Nitin Devle", jobTitle: "Digital Marketing Manager" },
-      publisher: { "@type": "Organization", name: "Icecube Digital", url: SITE },
+      publisher: { "@id": ORGANIZATION_ID },
     },
     {
       "@type": "FAQPage",

@@ -17,7 +17,7 @@ export default function AboutLastAgencySection() {
             <div className="mt-6 lg:mt-8">
               <p className="font-22 mb-3 font-semibold text-white">Get marketing that drives results</p>
               <p className="mx-auto max-w-xl lg:mx-0">
-                Ready to level up your strategy? We&rsquo;re here to help. For over 10 years we&rsquo;ve provided
+                Ready to level up your strategy? We&rsquo;re here to help. Since 2008 we&rsquo;ve provided
                 full-service digital marketing expertise across strategy, SEO, paid media and content.
               </p>
               <div className="btn-wrap mt-8">

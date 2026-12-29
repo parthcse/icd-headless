@@ -107,7 +107,7 @@ const IMPACT = [
 ];
 
 const WHY_US = [
-  { icon: "/assets/icons/award-badge.svg", title: "15+ years in eCommerce", body: "Deep, hands-on experience building commerce and automation across hundreds of ecommerce stores and custom builds." },
+  { icon: "/assets/icons/award-badge.svg", title: "In eCommerce since 2008", body: "Deep, hands-on experience building commerce and automation across hundreds of ecommerce stores and custom builds." },
   { icon: "/assets/icons/workflow.svg", title: "Built for your workflow", body: "We design around how your sales team and your customers already work — not a rigid off-the-shelf bot." },
   { icon: "/assets/icons/shield-check.svg", title: "Drafts, never surprises", body: "Orders stay manual to confirm. You keep control of stock, payment and pricing while the AI does the legwork." },
   { icon: "/assets/icons/layers.svg", title: "Phased, low-risk delivery", body: "Go live on a few numbers first, prove the value, then scale to the whole team with confidence." },
@@ -143,8 +143,8 @@ export default function AiWhatsappQuotingSystemPage() {
         />
 
         <TrustStrip
-          label="Trusted commerce engineering since 2009"
-          items={["15+ yrs experience", "300+ projects shipped", "★ 5.0 Clutch · 4.9 GoodFirms"]}
+          label="Trusted commerce engineering since 2008"
+          items={["250+ clients served", "300+ projects shipped", "★ 5.0 Clutch · 4.9 GoodFirms"]}
         />
 
         <StatTiles items={STATS} />
