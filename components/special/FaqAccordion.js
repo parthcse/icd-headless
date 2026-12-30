@@ -1,3 +1,4 @@
+import renderParts from "./renderParts";
 import SectionHeading from "./SectionHeading";
 
 /**
@@ -16,7 +17,7 @@ export default function FaqAccordion({ eyebrow, title, items = [] }) {
                 {it.question}
                 <span className="shrink-0 text-2xl leading-none text-primary transition-transform duration-300 group-open:rotate-45">+</span>
               </summary>
-              <p className="mb-0 pb-4 leading-relaxed text-muted">{it.answer}</p>
+              <p className="mb-0 pb-4 leading-relaxed text-muted">{renderParts(it.answer)}</p>
             </details>
           ))}
         </div>

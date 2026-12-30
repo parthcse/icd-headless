@@ -15,6 +15,7 @@ import SplitCards from "@/components/special/SplitCards";
 import CostTable from "@/components/special/CostTable";
 import FaqAccordion from "@/components/special/FaqAccordion";
 import CtaBand from "@/components/special/CtaBand";
+import ContactSection from "@/components/special/ContactSection";
 
 const URI = "/ai-whatsapp-quoting-system/";
 
@@ -170,6 +171,18 @@ export default function AiWhatsappQuotingSystemPage() {
           title="Message in, quote out — in five steps."
           subtitle="Every quote follows the same path, whether it's the first message of the day or the hundredth."
           steps={STEPS}
+        />
+
+        <ContactSection
+          eyebrow="Request a Proposal"
+          title="Tell us how you quote today."
+          subtitle="Share a few details and we will come back with a phased plan and a fixed proposal."
+          points={[
+            "What you sell and which ecommerce platform you use",
+            "How quote requests reach your team now",
+            "Roughly how many quotes you send each month",
+          ]}
+          buttonLabel="Request a Proposal"
         />
 
         <FeatureCards
