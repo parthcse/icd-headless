@@ -12,12 +12,12 @@ import CtaButton from "./CtaButton";
  */
 export default function SpecialHero({ eyebrow, heading, paragraphs, primary, secondary, phone, rating, chips, stats, media, mediaAlt }) {
   return (
-    <section className="special-hero services-banner full-section relative border-t-0 xl:py-32">
+    <section className="special-hero services-banner full-section relative border-t-0 lg:pt-28 xl:pb-32 xl:pt-48">
       <div className="absolute inset-0">
         <img className="h-full w-full object-cover" aria-hidden="true" src="/assets/photos/home-banner-bg.png" alt="" fetchPriority="high" />
         <span className="absolute inset-0 bg-black bg-opacity-25" />
       </div>
-      <div className="container relative z-10 mt-8 grid items-center gap-space pt-space-mini md:mt-0 lg:grid-cols-2 xl:pt-0">
+      <div className="container relative z-10 mt-16 grid items-center gap-space pt-space-mini md:mt-8 lg:mt-0 lg:grid-cols-2 xl:pt-0">
         <div className="text-box my-auto space-y-5 leading-relaxed animate fadeUp">
           {eyebrow && <p className="mb-0 text-sm font-semibold uppercase tracking-[0.15em] text-primary">{eyebrow}</p>}
           <h1 className="font-bold leading-tight">{renderParts(heading)}</h1>
