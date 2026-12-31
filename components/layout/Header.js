@@ -128,6 +128,7 @@ const SERVICES_CATEGORIES = [
       { label: "Hire Shopify Designers", href: "/hire-shopify-website-designers/" },
       { label: "Shopify SEO Service", href: "/shopify-seo-service/" },
       { label: "Shopify Maintenance", href: "/shopify-maintenance-services/" },
+      { label: "Shopify Product Options App", href: "/shopify-product-options-app/" },
     ],
   },
   {

@@ -24,7 +24,7 @@ const DESCRIPTION =
   "Add custom product options and made-to-measure sizes to your Shopify store with SizeCraft. Conditional logic, swatches, saved order details and a free plan.";
 const H1 = "Shopify Product Options App for Custom and Made-to-Measure Products";
 
-const APP_STORE_URL = "https://apps.shopify.com/product-configurator-6";
+const APP_STORE_URL = "https://apps.shopify.com/sizecraft";
 const GUIDE_URL = "https://sizecraft.icecubedev.com/guide";
 const SETUP_URL = "https://sizecraft.icecubedev.com/guide/setup";
 const INSTALL = { label: "Install SizeCraft", href: APP_STORE_URL };
